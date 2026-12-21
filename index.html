@@ -181,6 +181,13 @@ h1 span{color:var(--accent)}
 .itot{font-size:14px}
 .dial circle.arc.off{opacity:0}
 .card{background:var(--card)}
+/* 2026-12-22 読みやすさ：行間を広げ、見出しの幅をそろえて本文の始まる位置を同じにする */
+.say{margin-top:14px;line-height:1.95}
+.guide,.det p{line-height:1.45;text-wrap:pretty}
+.guide{margin-top:6px;font-size:13px}
+.guide .k,.det p .k{flex:none;min-width:9em;font-size:12px;line-height:18.9px;white-space:nowrap}
+.det{margin-top:0}
+.det p{margin:5px 0 0}
 </style>
 </head>
 <body>
@@ -208,7 +215,7 @@ html.locked #gate{display:flex;position:fixed;inset:0;z-index:9999;background:#0
 </div>
 <script>
 (function(){
-  var HASH="0767836053a3586edbd212e33ee2a59da462c2d08801d9a967d2f8d7fac3910d",KEY="mitsumori-gate",root=document.documentElement,saved=null;
+  var HASH="fa9cb08da95872218f0f3cd14bfa21879165d3e1bc48c24dba4b23e297f0e2e3",KEY="mitsumori-gate",root=document.documentElement,saved=null;
   try{saved=localStorage.getItem(KEY)}catch(e){}
   if(saved===HASH)return;
   root.classList.add("locked");

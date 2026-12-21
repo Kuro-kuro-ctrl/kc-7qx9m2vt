@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- 通信先の制限：読み取り用の部品の受け取り先（cdn.jsdelivr.net）以外へは通信できないようにする -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; worker-src blob:; connect-src https://cdn.jsdelivr.net data: blob:; img-src blob: data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>見積もりエージェント</title>
+<style>
+/* 字体（Dela Gothic One・Orbitron：どちらも SIL Open Font License＝無料で商用利用可）。使う文字だけを小さくして、ファイルの中に入れています。外からは取りに行きません */
+@font-face{font-family:"Dela Gothic One";font-weight:400;src:url(data:font/woff2;base64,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) format("woff2")}
+@font-face{font-family:"Orbitron";font-weight:600 800;src:url(data:font/woff2;base64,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) format("woff2")}
+:root{
+  --bg:#070a11;--card:#0e1420;--text:#eaf2ff;--sub:#8c9ab5;--line:#26324b;
+  --accent:#ffb01f;--accent-t:#1a1200;--warn-bg:#2a2210;--warn-t:#f0cf8a;--bad-bg:#2e1717;
+  --req:#ff7a7a;--per:#f0a35a;--con:#86a8ff;--care:#5ee0a0;--fee:#9a9aa0;
+  --disp:"Orbitron",ui-monospace,monospace;--head:"Dela Gothic One",-apple-system,"Hiragino Sans",sans-serif;
+  color-scheme:dark;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;font-size:15px;line-height:1.55;padding:0 14px 150px;max-width:720px;margin-inline:auto}
+h1{font-size:20px;margin:18px 0 2px}
+.lead{color:var(--sub);font-size:13px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 10px}
+label.f{display:block;font-size:12px;color:var(--sub);margin-bottom:10px}
+input[type=text],input[type=number],textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);margin-top:4px;font-family:inherit}
+select.sel{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);margin-top:4px;font-family:inherit}
+textarea{min-height:64px;resize:vertical}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:600;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;text-align:center;min-height:46px}
+.btn.primary{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+.btn.small{min-height:36px;font-size:13px;padding:6px 10px;font-weight:500}
+.btn:disabled{opacity:.5}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.status{font-size:13px;color:var(--sub);margin-top:10px;min-height:20px}
+.warn{background:var(--warn-bg);color:var(--warn-t);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.stance{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:13px}
+.stance b{display:block;font-size:14px;margin-bottom:4px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.seg button{flex:1;padding:9px 6px;font-size:13px;border:0;background:var(--card);color:var(--sub);cursor:pointer}
+.seg button.on{background:var(--accent);color:var(--accent-t);font-weight:600}
+.grp{margin-bottom:14px}
+.grp-h{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px 6px}
+.grp-h b{font-size:14px}
+.grp-h small{color:var(--sub);font-size:12px}
+.item{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c,var(--line));border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.item.off .top,.item.off .sub1{opacity:.5}
+.item.off .nm{text-decoration:line-through}
+.top{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.top input[type=checkbox]{width:22px;height:22px;margin-top:2px;flex:none}
+.ck{width:22px;flex:none;text-align:center;color:var(--care);font-weight:700;margin-top:1px}
+.nm{flex:1;font-weight:600;word-break:break-word}
+.itot{flex:none;font-weight:700;white-space:nowrap}
+.chev{flex:none;color:var(--sub);font-size:11px;margin-top:5px;transition:transform .15s}
+.item.open .chev{transform:rotate(180deg)}
+.sub1{margin:4px 0 0 32px;display:flex;gap:6px;flex-wrap:wrap;cursor:pointer}
+.item .more{display:none}
+.item.open .more{display:block}
+.brk{margin:6px 0 0 32px;font-size:12px;color:var(--sub)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0 32px;align-items:center}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--sub);white-space:nowrap}
+.tag.v-must{color:var(--req);border-color:var(--req);font-weight:600}
+.tag.v-safe{color:var(--per);border-color:var(--per);font-weight:600}
+.tag.v-soon{color:var(--con);border-color:var(--con);font-weight:600}
+.tag.v-ask{color:var(--sub);font-weight:600}
+.tag.v-opt{color:var(--care);border-color:var(--care);font-weight:600}
+.tag.due{color:var(--req);border-color:var(--req)}
+.tag.soon{color:var(--per);border-color:var(--per)}
+.tag.ok{color:var(--care);border-color:var(--care)}
+.tag.lowc,.tag.orig{color:var(--warn-t);background:var(--warn-bg);border-color:transparent}
+.say{margin:8px 0 0 32px;font-size:14px}
+.guide{margin:6px 0 0 32px;font-size:12.5px;color:var(--sub)}
+.guide,.det p{display:flex;align-items:flex-start}
+.guide .k,.det p .k{flex:none;white-space:nowrap}
+.vl{flex:1;min-width:0}
+.decide{margin:18px 0 8px}
+.decide-btn{width:100%;min-height:54px;font-size:17px}
+.final{margin-top:14px;border:1px solid var(--accent);border-radius:14px;background:var(--card);padding:14px}
+.final h3{font-size:15px;margin:0 0 8px}
+.fr{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
+.fr:first-of-type{border-top:0}
+.fr span{min-width:0;word-break:break-word}
+.fr b{flex:none;font-family:var(--disp);font-size:14px}
+.fsum{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:8px;padding-top:10px;border-top:2px solid var(--line)}
+.fsum b{font-family:var(--disp);font-size:22px}
+.fmid{font-size:13px;color:var(--sub);display:flex;justify-content:space-between;gap:8px;margin-top:6px}
+.fmid b{font-family:var(--disp);font-weight:600}
+.fsave{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(94,224,160,.12);color:var(--care);font-weight:700;font-size:15px;text-align:center}
+.fnote{font-size:12px;color:var(--sub);margin-top:8px}
+.skipbox{margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
+.skipbox .sk{padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.skipbox .sk:first-of-type{border-top:0}
+.skipbox .memo{white-space:pre-wrap;margin-top:2px}
+.shot{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--warn-bg);color:var(--warn-t);font-size:13px;font-weight:600;text-align:center}
+.hl{color:var(--text);font-weight:600;background:linear-gradient(transparent 58%,rgba(255,176,31,.30) 58%)}
+.alert{margin:8px 0 0 32px;font-size:12px;color:var(--req);background:var(--bad-bg);padding:6px 8px;border-radius:8px}
+select.cat{font-size:12px;padding:3px 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.det{font-size:13px;margin:8px 0 0 32px}
+.det p{margin:5px 0}
+.det .k{color:var(--sub)}
+.det a{color:var(--accent)}
+.pe{display:flex;gap:8px;margin:8px 0}
+.pe label{flex:1;font-size:11px;color:var(--sub)}
+.pe input{padding:6px 8px;font-size:15px;margin-top:2px}
+.fl{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.fl:first-child{border-top:0}
+.fn{flex:1;word-break:break-word}
+.fa{display:flex;align-items:center;gap:2px;flex:none}
+.fa input{width:96px;padding:6px 8px;margin:0;font-size:15px;text-align:right}
+.carry{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;margin:6px 0 14px}
+.carry h3{font-size:14px;margin:0 0 4px}
+.carry .c-it{padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.carry .c-it b{font-size:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+.bar-in{max-width:720px;margin:auto}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tot .big{font-size:24px;font-weight:700;white-space:nowrap}
+.tot small{color:var(--sub);font-size:12px}
+.wl{font-size:12px;color:var(--req);margin-top:2px}
+.presets{display:flex;gap:6px;margin-top:8px}
+.presets button{flex:1;font-size:12px;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.hide{display:none!important}
+.mini{font-size:12px;color:var(--sub)}
+details summary{color:var(--accent);cursor:pointer;padding:4px 0}
+details.txtbox{margin:10px 0 0;font-size:13px}
+.notes{margin:24px 2px 0;font-size:12px;color:var(--sub)}
+
+.notes summary{color:var(--sub)}
+.notes ul{margin:4px 0 0;padding-left:18px}
+
+/* ===== コックピット風の見た目 ===== */
+html{background:#070a11}
+body{background:radial-gradient(90% 420px at 50% 120px,#1c2a44 0%,rgba(7,10,17,0) 100%) no-repeat,var(--bg)}
+h1{font-family:var(--head);font-weight:400;font-size:27px;letter-spacing:.02em;margin:20px 0 4px;transform:skewX(-8deg);transform-origin:left bottom}
+h1 span{color:var(--accent)}
+.dial{position:relative;width:min(310px,100%);margin:14px auto 0;aspect-ratio:310/215}
+.dial svg{width:100%;height:100%;display:block;overflow:visible}
+.dial .dv{position:absolute;left:0;right:0;top:44%;text-align:center}
+.dv b{display:block;font-family:var(--disp);font-size:38px;font-weight:800;line-height:1.1}
+.dv small{font-size:11px;color:var(--sub)}
+.dv em{font-style:normal;color:var(--care);font-size:12px;font-weight:700}
+.dv em.hi{color:var(--accent)}
+.dial circle.arc{transition:stroke-dasharray .5s ease}
+@media (prefers-reduced-motion:reduce){.dial circle.arc{transition:none}}
+#avg{text-align:center;margin:6px 0 12px}
+.trip{display:flex;gap:10px;margin-bottom:16px}
+.pan{flex:1;min-width:0;background:#0b101b;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:11.5px;color:var(--sub);display:block}
+.pan small{display:block;font-size:10.5px;opacity:.85}
+.pan input{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:.1em;padding:6px 8px;margin-top:6px;border-radius:6px;border:1px solid #0a0d15;background:linear-gradient(#1b2336 48%,#05070c 50%,#141b2b);color:var(--text);-moz-appearance:textfield;appearance:textfield}
+@media (max-width:360px){.pan input{font-size:16px;letter-spacing:.03em;padding:6px 6px}}
+.pan input::placeholder{font-size:13px;letter-spacing:0;color:#59667f;font-weight:400;font-family:inherit}
+.pan input::-webkit-outer-spin-button,.pan input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.pan input:focus,.scan:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.scan{--c:var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:96px;padding:12px;border-radius:16px;cursor:pointer;text-align:center;
+  background:linear-gradient(var(--c),var(--c)) 0 0/22px 3px no-repeat,linear-gradient(var(--c),var(--c)) 0 0/3px 22px no-repeat,
+  linear-gradient(var(--c),var(--c)) 100% 0/22px 3px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/3px 22px no-repeat,
+  linear-gradient(var(--c),var(--c)) 0 100%/22px 3px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/3px 22px no-repeat,
+  linear-gradient(var(--c),var(--c)) 100% 100%/22px 3px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/3px 22px no-repeat,#0d1320}
+.scan b{font-size:16px}
+.scan small{font-size:11px;color:var(--sub)}
+.scan:active{background-color:#141c2e}
+.start{display:flex;flex-direction:column;align-items:center;justify-content:center;width:128px;height:128px;border-radius:50%;margin:22px auto 0;border:0;color:var(--text);cursor:pointer;font-family:inherit;
+  background:radial-gradient(circle at 50% 35%,#2a3550,#0b0f19 70%);box-shadow:0 0 0 5px #121828,0 0 0 8px var(--accent),0 0 36px rgba(255,176,31,.55)}
+.start b{font-family:var(--head);font-weight:400;font-size:25px}
+.start small{font-family:var(--disp);font-size:9px;letter-spacing:.2em;color:var(--accent)}
+.start:active:not(:disabled){transform:scale(.97)}
+.start:focus-visible{outline:3px solid #fff;outline-offset:10px}
+.start:disabled{box-shadow:0 0 0 5px #121828,0 0 0 8px #3a4660;color:#59667f}
+.start:disabled small{color:#59667f}
+.entry-sub{margin-top:18px;text-align:center}
+.entry-sub details.txtbox{text-align:left}
+.tot .big,.itot{font-family:var(--disp)}
+.tot .big{font-size:21px}
+.itot{font-size:14px}
+.dial circle.arc.off{opacity:0}
+.card{background:var(--card)}
+</style>
+</head>
+<body>
+<!-- 合言葉の入口（簡単な目隠し） -->
+<style>
+html.locked body>:not(#gate){visibility:hidden}
+html.locked body{overflow:hidden}
+#gate{display:none}
+html.locked #gate{display:flex;position:fixed;inset:0;z-index:9999;background:#070a11;color:#eaf2ff;align-items:center;justify-content:center;padding:24px}
+#gate form{width:100%;max-width:340px;text-align:center}
+#gate h2{margin:0 0 8px;font-size:22px}
+#gate p{margin:0 0 16px;font-size:13px;color:#8c9ab5}
+#gate input{width:100%;font-size:16px;padding:12px;border-radius:10px;border:1px solid #26324b;background:#0e1420;color:#eaf2ff;text-align:center}
+#gate button{width:100%;margin-top:12px;font-size:16px;font-weight:700;padding:13px;border:0;border-radius:12px;background:#ffb01f;color:#1a1200;cursor:pointer}
+#gate .ng{min-height:22px;margin:10px 0 0;color:#ff7a7a}
+</style>
+<div id="gate">
+  <form id="gateForm">
+    <h2>合言葉を入れてください</h2>
+    <p>note の記事に書いてある合言葉です。</p>
+    <input id="gateWord" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="合言葉">
+    <button type="submit">開く</button>
+    <p class="ng" id="gateNg" role="alert"></p>
+  </form>
+</div>
+<script>
+(function(){
+  var HASH="0767836053a3586edbd212e33ee2a59da462c2d08801d9a967d2f8d7fac3910d",KEY="mitsumori-gate",root=document.documentElement,saved=null;
+  try{saved=localStorage.getItem(KEY)}catch(e){}
+  if(saved===HASH)return;
+  root.classList.add("locked");
+  document.getElementById("gateForm").addEventListener("submit",async function(ev){
+    ev.preventDefault();
+    var ng=document.getElementById("gateNg");
+    var word=document.getElementById("gateWord").value.normalize("NFKC").trim().toLowerCase();
+    try{
+      var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(word));
+      var hex=Array.from(new Uint8Array(buf),function(x){return x.toString(16).padStart(2,"0")}).join("");
+      if(hex!==HASH){ng.textContent="合言葉が違います。";return}
+      try{localStorage.setItem(KEY,HASH)}catch(e){}
+      root.classList.remove("locked");
+    }catch(e){ng.textContent="このブラウザでは確認できません。Safari か Chrome で開いてください。"}
+  });
+})();
+</script>
+<h1>見積もり<span>エージェント</span></h1>
+<p class="lead">お店とよく相談して、納得して決めるための補助ツールです。</p>
+
+<div class="dial">
+  <svg viewBox="0 0 310 215" fill="none" role="img" aria-label="年間の平均走行距離のメーター">
+    <defs><linearGradient id="gg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#2fd3ff"/><stop offset="1" stop-color="#5ee0a0"/></linearGradient></defs>
+    <circle cx="155" cy="130" r="110" pathLength="100" stroke="#1d2840" stroke-width="14" stroke-linecap="round" stroke-dasharray="75 100" transform="rotate(135 155 130)"/>
+    <circle id="gArc" class="arc" cx="155" cy="130" r="110" pathLength="100" stroke="url(#gg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(135 155 130)"/>
+    <g id="gTicks" stroke="#4a5878" stroke-width="2"></g>
+    <circle id="gDot" cx="155" cy="-100" r="9" fill="#fff" class="hide"/>
+  </svg>
+  <div class="dv"><small>年間の平均走行距離</small><b id="gNum">―</b><small>km／年　<em id="gBand"></em></small></div>
+</div>
+<div class="mini" id="avg"></div>
+
+<div class="trip">
+  <label class="pan">初度登録年月<small>（車検証に書いてあります）</small>
+    <input type="text" id="reg" placeholder="例：2018-04、H30.04" autocomplete="off">
+  </label>
+  <label class="pan">現在の走行距離（km）<small>メーターの数字です</small>
+    <input type="number" id="km" inputmode="numeric" placeholder="例：48000">
+  </label>
+</div>
+
+<label class="scan" for="file"><b>📷 見積書をスキャン</b><small>作業・部品・工賃が入るように撮影</small></label>
+<input type="file" id="file" accept="image/*" multiple class="hide">
+<div class="thumbs" id="thumbs" style="justify-content:center"></div>
+<button class="start" id="go" disabled aria-label="診断する"><b>診断</b><small>START</small></button>
+
+<div class="entry-sub">
+  <details class="txtbox" id="txtbox"><summary>読み取った文字を直す・貼り付ける</summary>
+    <textarea id="txt" placeholder="見積書の文字をここに貼り付けてもOKです"></textarea>
+  </details>
+  <div class="status" id="status"></div>
+  <div class="row" style="margin-top:8px">
+    <button class="btn small hide" id="stop">中止</button>
+    <button class="btn small" id="demo">架空のサンプルで試す</button>
+  </div>
+</div>
+
+<div id="result" class="hide">
+  <div class="card" id="sumcard">
+    <h2>全体所見</h2>
+    <div id="summary" style="font-size:14px"></div>
+    <div class="mini" id="chk" style="margin-top:8px"></div>
+  </div>
+  <div class="warn" style="margin-bottom:8px">参考意見です。<b>金額は紙の見積書と見比べてください。</b>最終的な判断は、実車を見ているお店の説明が優先です。</div>
+  <details style="margin:0 0 12px"><summary style="font-size:13px;color:var(--accent);cursor:pointer">このアプリの考え方・ご注意</summary>
+  <div class="stance" style="margin-top:8px"><b>このアプリの考え方</b>AIは使わず、あらかじめ用意した一般的な目安の一覧で整理します（一覧にない項目は「内容を確認」になります）。お店の提案は、お客様の乗り方・車の状態・安全を考えて出されています。メカニックは実際の車を見ているため、<b style="display:inline">最終的な判断は、お店の説明が優先</b>です。このアプリは、その提案を否定するものではなく、一般的な交換目安を知ったうえで「なぜこの時期なのか」を気軽に質問し、納得して決めるための補助です。目安は車種や使い方で変わるため、あくまで一般的な範囲です。</div>
+  <div class="warn">⚠️ 「車検に必須」「安全に直結」の判定は、見積書の内容と、一般的な目安の一覧にもとづく<b>推定</b>です。法令（道路運送車両の保安基準）への適合を確定するものではありません。<b>ブレーキ・タイヤなど安全に関わる項目は、メカニックから状態の説明を聞いて</b>、納得したうえで判断してください。交換目安の数値は、整備手帳やメーカー公式でも確認を。</div>
+  </details>
+  <div class="seg" id="seg">
+    <button data-v="lv" class="on">優先順</button>
+    <button data-v="cat">区分別</button>
+  </div>
+  <div class="mini" style="margin:0 2px 8px">項目をタップすると、交換目安などの詳しい情報が開きます。</div>
+  <div id="list"></div>
+  <button class="btn small" id="add">＋ 項目を手で追加</button>
+  <div class="carry hide" id="carry"></div>
+  <div class="decide">
+    <button class="btn primary decide-btn" id="decide">これで決定</button>
+    <div class="mini" style="text-align:center;margin-top:6px">チェックや「見送り」を直したら、押してください。</div>
+    <div id="final" class="final hide"></div>
+  </div>
+</div>
+
+<footer class="notes">
+  <details><summary>安心して使うために</summary>
+    <ul>
+      <li>画像は読み取り専用の為保存されません。</li>
+      <li>個人情報の部分は見積もりに影響しない為、写さず撮影してください。</li>
+      <li>見積内容（作業・部品・工賃）が画像内に入るように撮影してください。</li>
+    </ul>
+  </details>
+</footer>
+<div class="bar hide" id="bar">
+  <div class="bar-in">
+    <div class="tot"><small id="cnt"></small><span class="big" id="total">¥0</span></div>
+    <div class="wl hide" id="wl"></div>
+    <div class="presets">
+      <button data-p="core">車検・安全のみ</button>
+      <button data-p="all">すべて</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CATS={
+  required:{label:"車検に必須",v:"--req"},
+  periodic:{label:"定期交換部品",v:"--per"},
+  consumable:{label:"消耗品",v:"--con"},
+  care:{label:"ケア用品・任意",v:"--care"},
+  fees:{label:"税金・諸費用・基本工賃",v:"--fee"}
+};
+const LV={
+  must:{label:"車検に必須",full:"車検に必須（法令）",v:"--req"},
+  safe:{label:"安全に直結",full:"安全・走行に直結",v:"--per"},
+  soon:{label:"交換をおすすめ",full:"交換をおすすめ（目安）",v:"--con"},
+  ask:{label:"内容を確認",full:"内容を確認",v:"--fee"},
+  opt:{label:"任意メニュー",full:"任意メニュー",v:"--care"}
+};
+const ORDER=["must","safe","soon","ask","opt"];
+const ST={due:"交換目安に達しています",soon:"交換目安が近い",ok:"まだ先",unknown:"判断材料なし"};
+const SAFETY=/ブレーキ|タイヤ|ステアリング|サスペンション|ショック|ヘッドライト|ヘッドランプ|ブーツ|ホース|ロアアーム|タイロッド|ハブ|ベアリング/;
+
+let items=[],view="lv",files=[],ctl=null,uid=0,estTotal=null,feesOpen=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const yen=n=>"¥"+Math.round(n).toLocaleString("ja-JP");
+const tot=i=>(i.parts||0)+(i.labor||0);
+const hasPrice=i=>i.parts!=null||i.labor!=null;
+const feeItems=()=>items.filter(i=>i.cat==="fees");
+const feesSum=()=>feeItems().reduce((s,i)=>s+tot(i),0);
+
+/* ---------- 画像 ---------- */
+async function shrink(file){
+  /* 文字を読み取りやすいよう整える：横幅2000px→白黒→傾き補正→2値化→表の罫線と網点を消す */
+  const bmp=await createImageBitmap(file);
+  const W=2000,cv=document.createElement("canvas");
+  cv.width=W;cv.height=Math.round(bmp.height*W/bmp.width);
+  const H=cv.height,cx=cv.getContext("2d",{willReadFrequently:true});
+  const h=new Uint32Array(256),N=W*H;
+  let g=new Uint8Array(N);
+  cx.imageSmoothingQuality="high";
+  const toGray=s=>{const a=new Uint8Array(s.length/4);for(let i=0;i<a.length;i++){const k=i*4;a[i]=(s[k]*0.299+s[k+1]*0.587+s[k+2]*0.114)|0}return a};
+  if(bmp.width<W){ // 小さい写真の拡大は、文字の輪郭が残る方法（ランチョス）で行う
+    cv.width=bmp.width;cv.height=bmp.height;cx.drawImage(bmp,0,0);
+    g=lanczos(toGray(cx.getImageData(0,0,bmp.width,bmp.height).data),bmp.width,bmp.height,W,H);
+    cv.width=W;cv.height=H;
+  }else{
+    cx.drawImage(bmp,0,0,W,H);
+    g=toGray(cx.getImageData(0,0,W,H).data);
+  }
+  for(let i=0;i<N;i++)h[g[i]]++;
+  let lo=0,hi=255,a=0;
+  while(lo<255&&(a+=h[lo])<N*0.01)lo++;
+  a=0;while(hi>0&&(a+=h[hi])<N*0.01)hi--;
+  const sc=hi>lo?255/(hi-lo):1;
+  for(let i=0;i<N;i++)g[i]=Math.max(0,Math.min(255,(g[i]-lo)*sc))|0;
+  g=deskew(g,W,H);
+  const o=binarize(g,W,H,20,40);
+  eraseLines(o,W,H,60);
+  eraseSpecks(o,W,H,14);
+  const im=cx.createImageData(W,H),d=im.data;
+  for(let i=0;i<N;i++){const k=i*4;d[k]=d[k+1]=d[k+2]=o[i];d[k+3]=255}
+  cx.putImageData(im,0,0);
+  return await new Promise(res=>cv.toBlob(res,"image/png"));
+}
+/* 画像の拡大（横→縦の順に、周りの画素を重みづけして足す） */
+function lanczos(g,sw,sh,dw,dh){
+  const sinc=x=>x===0?1:Math.sin(Math.PI*x)/(Math.PI*x);
+  const pass=(src,sw,sh,dw)=>{
+    const out=new Float32Array(dw*sh),sc=sw/dw;
+    for(let x=0;x<dw;x++){
+      const c=(x+0.5)*sc-0.5,a=Math.ceil(c-3),b=Math.floor(c+3),w=[];let sum=0;
+      for(let i=a;i<=b;i++){const t=i-c,v=Math.abs(t)<3?sinc(t)*sinc(t/3):0;w.push(v);sum+=v}
+      for(let y=0;y<sh;y++){let v=0;for(let i=a;i<=b;i++)v+=src[y*sw+Math.min(sw-1,Math.max(0,i))]*w[i-a];out[y*dw+x]=v/sum}
+    }
+    return out;
+  };
+  const flip=(a,w,h)=>{const o=new Float32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++)o[x*h+y]=a[y*w+x];return o};
+  const C=flip(pass(flip(pass(g,sw,sh,dw),dw,sh),sh,dw,dh),dh,dw),o=new Uint8Array(dw*dh);
+  for(let i=0;i<o.length;i++)o[i]=Math.max(0,Math.min(255,Math.round(C[i])));
+  return o;
+}
+/* まわりより暗い画素だけを黒にする（影や明るさのムラに強い） */
+function binarize(g,W,H,r,C){
+  const S=new Float64Array((W+1)*(H+1)),o=new Uint8Array(W*H);
+  for(let y=0;y<H;y++){let s=0;for(let x=0;x<W;x++){s+=g[y*W+x];S[(y+1)*(W+1)+x+1]=S[y*(W+1)+x+1]+s}}
+  for(let y=0;y<H;y++){
+    const y0=Math.max(0,y-r),y1=Math.min(H,y+r+1);
+    for(let x=0;x<W;x++){
+      const x0=Math.max(0,x-r),x1=Math.min(W,x+r+1);
+      const m=(S[y1*(W+1)+x1]-S[y0*(W+1)+x1]-S[y1*(W+1)+x0]+S[y0*(W+1)+x0])/((x1-x0)*(y1-y0));
+      o[y*W+x]=g[y*W+x]<m-C?0:255;
+    }
+  }
+  return o;
+}
+/* 行がいちばん水平にそろう角度（±4度）を探して、傾きを直す */
+function deskew(g,W,H){
+  const o=binarize(g,W,H,20,40),pts=[];
+  for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=3)if(!o[y*W+x])pts.push(x,y);
+  let best=0,bs=-1;
+  for(let k=-20;k<=20;k++){
+    const t=Math.tan(k*0.2*Math.PI/180),h=new Float64Array(H+400);
+    for(let i=0;i<pts.length;i+=2){const r=(pts[i+1]-pts[i]*t+200)>>1;if(r>=0&&r<h.length)h[r]++}
+    let s=0;for(const v of h)s+=v*v;
+    if(s>bs){bs=s;best=k*0.2}
+  }
+  const t=Math.tan(best*Math.PI/180),out=new Uint8Array(W*H).fill(255);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const Y=Math.round(y+(x-W/2)*t);if(Y>=0&&Y<H)out[y*W+x]=g[Y*W+x]}
+  return out;
+}
+/* 長く続く黒い線（表の罫線）を消す */
+function eraseLines(o,W,H,L){
+  const kill=[];
+  for(let y=0;y<H;y++)for(let x=0,s=0;x<=W;x++){if(x<W&&o[y*W+x]===0)s++;else{if(s>=L)for(let i=x-s;i<x;i++)kill.push(y*W+i);s=0}}
+  for(let x=0;x<W;x++)for(let y=0,s=0;y<=H;y++){if(y<H&&o[y*W+x]===0)s++;else{if(s>=L)for(let i=y-s;i<y;i++)kill.push(i*W+x);s=0}}
+  for(const i of kill)o[i]=255;
+}
+/* 小さな点（網点＝1行おきの点々の背景）を消す */
+function eraseSpecks(o,W,H,min){
+  const seen=new Uint8Array(W*H),st=[],c=[];
+  for(let i=0;i<W*H;i++){
+    if(o[i]||seen[i])continue;
+    st.length=0;c.length=0;st.push(i);seen[i]=1;
+    while(st.length){
+      const p=st.pop();c.push(p);const x=p%W,y=(p/W)|0;
+      for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){
+        const X=x+k,Y=y+j;if(X<0||Y<0||X>=W||Y>=H)continue;
+        const q=Y*W+X;if(!o[q]&&!seen[q]){seen[q]=1;st.push(q)}
+      }
+    }
+    if(c.length<min)for(const p of c)o[p]=255;
+  }
+}
+function refreshGo(){$("go").disabled=!(files.length||$("txt").value.trim())}
+$("txt").addEventListener("input",refreshGo);
+$("file").addEventListener("change",async e=>{
+  const list=[...e.target.files].slice(0,4);
+  if(!list.length)return;
+  $("status").textContent="画像を準備中…";
+  try{
+    files=[];$("thumbs").innerHTML="";
+    for(const f of list){
+      const b=await shrink(f);files.push(b);
+      const im=document.createElement("img");im.src=URL.createObjectURL(b);$("thumbs").appendChild(im);
+    }
+    refreshGo();
+    $("status").textContent=files.length+"枚を選択しました。複数ページはまとめて選べます（最大4枚）。";
+  }catch(err){$("status").textContent="画像を読み込めませんでした。別の写真でお試しください。"}
+});
+
+/* ---------- 解析 ---------- */
+function setBusy(b){$("go").disabled=b;$("stop").classList.toggle("hide",!b);if(!b)refreshGo()}
+/* ===== AIなしの診断エンジン：辞書＋見積書の解析（同じ入力なら必ず同じ結果） ===== */
+const DICT=[
+{id:"bfluid",re:/ブレーキ(フルード|液|オイル)/,cat:"periodic",lv:"safe",pri:2,tg:["time"],iv:"2年ごと",us:"走行距離が少なくても、時間とともに湿気を吸って劣化するため、距離より期間が目安です。",sg:"",rk:"高温時にブレーキが効きにくくなります",cm:"ブレーキの性能と安全に関わる液体です。時間とともに劣化するため、前回いつ交換されたかを確認すると、提案の理由が分かりやすくなります。",ask:"※車検ごとで交換しましょう。",nx:"",rs:"ブレーキの安全性に関わります。"},
+{id:"atf",re:/ATF|CVT|ミッション|トランスミッション|ギア(オイル)?|デフ|トランスファー|ATオイル/,cat:"periodic",lv:"soon",pri:3,tg:["time"],iv:"約4〜6万kmごとです（車種で大きく異なります）。",us:"",sg:"変速のショック、滑る感じです。",rk:"",cm:"変速機のオイルです。メーカーによって交換目安の考え方が異なるため、整備手帳での確認がおすすめです。HV車の場合、燃費が少し回復します。",ask:"この車種の交換目安は、どのくらいですか？",nx:"",rs:"",nt:["※100,000km以上交換してない場合：逆に壊れるリスクがあるので交換しないほうがいいです。"]},
+{id:"steer",re:/パワー?ステ|ステアリング|タイロッド|ラックエンド|ロアアーム|アッパーアーム|ボールジョイント|スタビ|ブッシュ|サスペンションアーム|トレーリングアーム/,cat:"periodic",lv:"safe",pri:2,tg:[],esc:true,iv:"車検不合格の状態になった場合に交換でOKです。",us:"",sg:"ハンドルのガタつき、直進安定性の低下、異音、ブーツ（ゴム）が割れたり裂けていると車検不合格です。",rk:"操舵性の低下につながります。",cm:"ハンドル操作や足まわりに関わる、走行の安全に直結する部品です。",ask:"どのような状態でしたか？車検は合格しますか？",nx:"",rs:"操舵・足まわりの安全に関わります。"},
+{id:"boots",re:/ブーツ|ドライブシャフト|等速ジョイント/,cat:"periodic",lv:"safe",pri:2,tg:[],esc:true,iv:"車検不合格の状態になった場合に交換でOKです。",us:"",sg:"ブーツが破れていれば交換。（亀裂・ひび割れだけなら交換せず車検は通る可能性が高いです）",rk:"ジョイントが傷み、高額な修理につながりやすいです。",cm:"ブーツが破れてグリスが漏れていると、車検に適合しない場合があります。放置すると傷みが進みやすい部分です。",ask:"どのような状態でしたか？破れていますか？",nx:"",rs:"保安基準に関わる部位で、走行の安全にもつながります。"},
+{id:"pad",re:/パッド|ブレーキシュー|ライニング/,cat:"periodic",lv:"safe",pri:2,tg:["stop"],esc:true,iv:"残量が1〜3mm以下です（使い方で大きく変動します）。",dir:"high",ivS:"残量約2〜3mmが一般的です（使い方で大きく変動します）。",ivL:"残量約1〜2mmが一般的です（使い方で大きく変動します）。",us:"",sg:"",rk:"制動距離が伸びたり、ブレーキの効きが悪くなる場合があります。",cm:"ブレーキの効きに直結する消耗部品です。一般的に10,000kmごとに約1mm減っていきます。",ask:"パッドは、あとどのくらい使えそうですか？",nx:"",rs:"制動力に直結する保安部品です。"},
+{id:"rotor",re:/ローター|ブレーキディスク|ブレーキドラム|ディスク研磨/,cat:"periodic",lv:"safe",pri:2,tg:["stop"],esc:true,iv:"海外の車種の場合、パッドの交換2〜3回に1回程度です。国産車ではほぼ交換は必要ありません。",us:"",sg:"ブレーキ時の振動、ハンドルが震える、タイヤの回転と同期した周期的な異音です。",rk:"制動力の低下につながります。",cm:"ブレーキの効きに関わる部品です。摩耗や段付きの状態で判断されます。",ask:"摩耗の状態は、どのくらいでしたか？",nx:"",rs:"制動力に直結する保安部品です。"},
+{id:"brake",re:/カップキット|キャリパー|マスターシリンダー/,cat:"periodic",lv:"safe",pri:2,tg:["stop"],esc:true,iv:"漏れがあれば交換。",us:"",sg:"ブレーキの効きの変化、異音、ペダルの違和感です。",rk:"制動力の低下につながります。",cm:"ブレーキまわりの項目です。走行の安全に直結するため、状態の説明を聞くと安心です。漏れが発生している場合、車検不合格です。",ask:"どのような状態でしたか？漏れていますか？",nx:"",rs:"ブレーキは走行の安全に直結します。"},
+{id:"susp",re:/ショック|サスペンション|ストラット|アブソーバー|スプリング/,cat:"periodic",lv:"safe",pri:2,tg:[],esc:true,iv:"漏れがなければ基本的に交換は必要ありませんが、乗り心地が気になる場合は、交換をメカニックにご相談ください。",us:"悪路や荒れた路面が多い使い方では、傷みが早い傾向があります。",sg:"オイルの漏れです。",rk:"走行中のガタガタ音、乗り心地の低下。",cm:"乗り心地と走行の安定性に関わる部品です。漏れが発生している場合、車検不合格です。",ask:"どのような状態でしたか？漏れていますか？",nx:"",rs:"走行の安定性に関わる安全部品です。"},
+{id:"bearing",re:/ハブ|ベアリング/,cat:"periodic",lv:"safe",pri:2,tg:[],esc:true,iv:"走行中に「ゴー」といううなり音がしていたら交換です。それ以外は交換の必要はありません。",us:"",sg:"走行中に「ゴー」という音がしていたら交換です。",rk:"最悪走行困難になったり、タイヤごと外れる可能性も。",cm:"車輪を支える部品です。異音やガタが出ると、走行の安全に関わります。",ask:"どのような状態でしたか？どこの部品が悪いですか？（左後ろなど）",nx:"",rs:"車輪まわりの安全に関わります。"},
+{id:"hose",re:/ホース|ラジエーター/,cat:"periodic",lv:"safe",pri:2,tg:[],esc:true,iv:"漏れが発生していれば交換です。古い漏れ跡では車検は合格しますが、現在進行形で漏れが発生している場合は車検不合格です。",us:"",sg:"漏れ、樹脂部品の劣化、冷却水の減りです。",rk:"冷却水が漏れ、オーバーヒートにつながります。",cm:"劣化でゴムが割れることはほぼありませんが、継ぎ目に樹脂が使われている場合、劣化により破損します。漏れると走行に影響する部品です。",ask:"どのような状態でしたか？",nx:"",rs:"エンジンの寿命に関わります。"},
+{id:"align",re:/アライメント/,cat:"consumable",lv:"soon",pri:4,tg:[],iv:"タイヤ交換や足まわり整備のときが一般的です。",us:"",sg:"ハンドルが曲がる、タイヤが偏って摩耗するなどです。",rk:"タイヤの片減りにつながります。",cm:"タイヤの向きを整える調整です。タイヤの減り方や走行の安定に関わります。",ask:"調整をおすすめいただいた理由を、教えていただけますか？",nx:"",rs:"タイヤの寿命や走行安定性に関わります。"},
+{id:"rotate",re:/ローテーション|タイヤ(位置|入替|入れ替え)/,cat:"consumable",lv:"soon",pri:4,tg:[],iv:"約5,000〜10,000kmごとです。",us:"",sg:"",rk:"タイヤが早く減り、交換スパンが短くなります。",cm:"タイヤの減りを均一にして、長持ちさせるための作業です。",ask:"",nx:"",rs:"タイヤの寿命に関わる定期作業です。",ivl:"一般的なローテーション目安",nt:["※定期的にするのが簡単でおすすめ。1年ごとの点検など"]},
+{id:"tpress",re:/空気圧/,cat:"consumable",lv:"soon",pri:4,tg:["time"],iv:"2～3ヶ月に1回程度の確認が一般的です。",us:"自然に少しずつ抜けるため、走行距離が少なくても、定期的な確認が目安です。",sg:"",rk:"燃費の悪化、タイヤの傷みです。",cm:"タイヤの空気の量を整える作業です。安全と燃費の両方に関わります。",ask:"",nx:"",rs:"タイヤの安全と寿命に関わる定期作業です。"},
+{id:"tire",re:/タイヤ|スタッドレス/,cat:"consumable",lv:"safe",pri:2,tg:["tire"],esc:true,iv:"溝が1.6mm未満は車検不合格です。安全性を考えて、3.0mm以下での交換がおすすめです。ゴムは経年で硬くなるため、製造から約5〜10年も点検の目安です。",dir:"high",ivS:"溝が1.6mm未満は車検不合格です。安全性を考えて、3.0mm以下での交換がおすすめです。ゴムは経年で硬くなるため、製造から約5〜8年も点検の目安です。",ivL:"溝が1.6mm未満は車検不合格です。安全性を考えて、3.0mm以下での交換がおすすめです。ゴムは経年で硬くなるため、製造から約7〜10年も点検の目安です。",us:"",sg:"スリップサインの露出、ひび割れ、偏った摩耗です。",rk:"グリップ低下、パンク・バーストの危険です。",cm:"路面と接する唯一の部品で、走行の安全に直結します。溝の深さと製造年を確認すると、判断しやすくなります。",ask:"溝の残りは、どのくらいですか？",nx:"",rs:"制動・操縦の安全に直結します。"},
+{id:"light",re:/バルブ|電球|ヘッドライト|ヘッドランプ|フォグ|ウインカー|ストップランプ|テールランプ|ランプ|灯火|光軸/,cat:"periodic",lv:"safe",pri:2,tg:[],esc:true,iv:"球切れや、夜間に暗いと感じたら交換です。LEDは長寿命です。",us:"",sg:"暗くなる、片側が点灯しない、光軸のズレです。",rk:"夜間の視界不良、車検に適合しない場合があります。",cm:"灯火類は、点灯しないと車検に適合しない場合があり、夜間の安全にも関わります。",ask:"どのような状態でしたか？教えていただけますか？",nx:"",rs:"保安基準に関わる灯火です。"},
+{id:"wiper",re:/ワイパー|ウォッシャー/,cat:"consumable",lv:"soon",pri:4,tg:["time"],iv:"約1年ごとですが、雨の日に前が見にくい時でOKです。",us:"屋外駐車や日差しの強い環境では、ゴムが硬くなるのが早い傾向があります。",sg:"ビビり音、拭き残しです。",rk:"雨天時の視界不良です。",cm:"視界の安全に関わる消耗品です。拭き残しやビビり音があれば、交換目安です。",ask:"",nx:"",rs:"雨天時の視界確保に関わります。"},
+{id:"acgas",re:/エアコン(ガス|クリーニング|洗浄|消臭)|ガスチャージ|エバポ/,cat:"care",lv:"ask",pri:4,tg:[],iv:"",us:"",sg:"",rk:"",cm:"エアコンの効きや臭いに関わるメニューです。必要になった状況を、メカニックに教えてもらうと安心です。",ask:"なぜ必要ですか？",nx:"",rs:"内容や必要性は、状況によって変わります。"},
+{id:"acfilter",re:/(エアコン|キャビン|室内|花粉).{0,4}(フィルター|エレメント)|クリーンエアフィルター/,cat:"periodic",lv:"soon",pri:4,tg:["time"],iv:"約1年または1万kmごとです。臭いが気になる時や、風が弱い時も交換の目安です。",us:"走行距離が少なくても、期間とともに汚れ・臭いが出やすくなります。",sg:"風量の低下、臭いです。",rk:"エアコン効率の低下、臭いです。",cm:"車検の合否とは無関係ですが、快適性と空調効率のために、定期的な交換がおすすめです。",ask:"",nx:"",rs:"定期交換部品です。"},
+{id:"aircl",re:/エアー?(クリ|エレメント|フィルター)/,cat:"periodic",lv:"soon",pri:4,tg:[],iv:"約3〜7万kmごとです（環境で変動）。",us:"砂ぼこりの多い道や、渋滞の多い使い方では、汚れが早い傾向があります。",sg:"加速の鈍さ、燃費の悪化です。",rk:"燃費の悪化、エンジン性能の低下です。",cm:"エンジンが吸う空気をきれいにする部品です。",ask:"",nx:"",rs:"エンジンの性能に関わる部品です。"},
+{id:"oilf",re:/オイル(フィルター|エレメント)/,cat:"consumable",lv:"soon",pri:3,tg:["short"],iv:"オイル交換2回に1回が一般的です。",us:"",sg:"",rk:"エンジン内部が汚れ、エンジンの寿命を縮めます。",cm:"オイルの汚れをこしとる部品です。オイル交換にあわせて交換されることが多いです。",ask:"",nx:"",rs:"エンジンの保護に関わる消耗品です。"},
+{id:"oil",re:/エンジンオイル|オイル交換|^オイル$|^オイル[（(]/,cat:"consumable",lv:"soon",pri:3,tg:["short"],iv:"5,000〜10,000kmまたは半年〜1年ごとです（メーカー指定を確認）。",us:"",sg:"オイル警告灯、エンジン音の増加です。（最終警告、こうなる前に定期的に交換してください）",rk:"エンジン内部の摩耗・故障です。",cm:"エンジンを守る大切な消耗品です。前回の交換からの期間と走行距離で、交換目安を判断できます。",ask:"前回の交換がいつ頃で、そのとき何kmだったか、教えていただけますか？",nx:"",rs:"エンジンの保護に欠かせない消耗品です。"},
+{id:"batt",re:/バッテリー/,cat:"periodic",lv:"soon",pri:3,tg:["short","low"],iv:"約2〜5年です（使い方・環境で変動）。",dir:"low",ivS:"約2〜4年です（使い方・環境で変動）。",ivL:"約3〜5年です（使い方・環境で変動）。",us:"",sg:"",rk:"突然エンジンがかからなくなります。",cm:"お店は、点検でバッテリーの状態を測ったうえで提案されている場合が多いです。測定結果（電圧や劣化度）を聞くと、納得しやすくなります。",ask:"点検での状態はいかがでしたか？前回交換してからどのくらい経っていますか？",nx:"",rs:"突然の始動不良につながります。"},
+{id:"llc",re:/LLC|クーラント|冷却水|冷却液|不凍液/,cat:"periodic",lv:"soon",pri:3,tg:["time"],iv:"初回は約7〜10年、以降は約4〜6年が目安の車種が多いです（車種で異なります）。",us:"",sg:"冷却水の減り、色の変化です。",rk:"オーバーヒート、サビの発生です。",cm:"エンジンの温度を保つ液体です。時間とともに劣化します。",ask:"前回の交換はいつ頃でしたか？",nx:"",rs:"エンジンの冷却に関わる定期交換部品です。"},
+{id:"plug",re:/プラグ/,cat:"periodic",lv:"soon",pri:4,tg:[],iv:"通常タイプは約2万km、イリジウム等は約8〜10万kmが一般的です。",us:"",sg:"始動の悪さ、加速の鈍さ、エンジンの振動を感じたら交換のサインです。",rk:"燃費の悪化、エンジン不調です。",cm:"エンジンの点火に関わる部品です。種類によって交換目安が大きく異なります。1年で約20,000km前後使用される場合は、200,000kmもつ場合もあります。",ask:"プラグの種類と、前回の交換がいつ頃だったか、教えていただけますか？",nx:"",rs:"エンジンの性能に関わる部品です。"},
+{id:"belt",re:/(ファン|ドライブ|補機|Vリブド|V|カム)ベルト|^ベルト|ベルト(全数|交換|調整)/,cat:"periodic",lv:"soon",pri:3,tg:[],esc:true,iv:"ベルトは約10万kmや亀裂が出ていれば交換が一般的です。",us:"",sg:"キュルキュル音、ひび割れです。",rk:"切れると走行できなくなる場合があります。",cm:"切れると走行に影響する部品です。ひび割れや伸びの状態で判断されます。",ask:"どのような状態でしたか？亀裂はありますか？",nx:"",rs:"走行不能につながる場合がある部品です。"},
+{id:"rust",re:/防錆|アンダーコート|錆止め|サビ止め/,cat:"care",lv:"ask",pri:4,tg:[],iv:"",us:"",sg:"",rk:"",cm:"車の下まわりを保護するメニューです。内容と効果を、メカニックに教えてもらうと安心です。",ask:"何を施工し、効果はどのくらい続きますか？",nx:"",rs:"内容や必要性は、使用環境（雪道・海沿いなど）によって変わります。"},
+{id:"care",re:/コーティング|コート|COAT|消臭|除菌|クリーニング|洗浄|スチーム|洗車|ポリッシュ|ガラス|撥水|カーボン|添加剤|フラッシング|エンジンクリーン|インジェクター|燃料系|ケミカル/,cat:"care",lv:"opt",pri:5,tg:[],iv:"",us:"",sg:"",rk:"",cm:"快適性や見た目のための任意メニューです。内容と効果を確認して、お選びください。",ask:"",nx:"",rs:"安全・車検には直接影響しないケア用品です。"}
+];
+DICT.splice(DICT.findIndex(e=>e.id==="steer")+1,0,{...DICT.find(e=>e.id==="atf"),id:"fluid",re:/フルード/});
+const FEE_RE=/保険|紙代|代.?[等和]\s*$|[重直]量[税科]|量税|賠.{0,2}保険|事務取扱|自.{1,2}責|印紙|検査(手数料|料|費)|総合検査|保安確認検査|継続検査|車検(基本|代行|料|費)|基本(料|工賃|費)|法定|代行|点検(料|費|基本)|定期点検|日常点検|点検整備|諸費用|諸経費|整備基本|預り|リサイクル|(登録|納車)(費用|手数料)|テスター/;
+const TAX_RE=/保険|紙代|代.?[等和]\s*$|[重直]量[税科]|量税|賠.{0,2}保険|自.{1,2}責|印紙|リサイクル|預り/;
+const ORIG_RE=/パック|パッケージ|プラン|コース|プロテクト|セット|メンテナンス|ケア|プレミアム|安心|サポート/;
+const ESC_RE=/限度|規定値|摩耗|摩滅|破れ|破損|漏れ|亀裂|ひび|ガタ|要交換|不良|切れ|不点灯/;
+const LAB_RE=/工賃|技術料|作業料|工料|施工料|脱着料|交換料|脱着/;
+const SKIP_RE=/申し上げ|ふくまれ|含まれ|確定次第|別途|ください|します|消費|備代|手.料.{0,2}税込|^.?定費用|整備内[容合]が|小計|消.?税|内税|外税|課税|非課税|値引|割引|TEL|電話|FAX|〒|登録番号|ナンバー|車台|型式|走行|概算見積書|御見積書|見積書|納品請求書|お客様|様$|担当|有効期限|ページ|\d{2,4}[-\/]\d{1,2}[-\/]\d{1,2}|\d+年\d*月\d*日|令和|平成|昭和|[RH]\d{2}\.\d{2}|入庫|納車|次回|初年度|発行|整備代金|整備代合計|^内訳|法定費用\s*¥?[\d,]*$|諸費用(他)?計|諸費用合計|(技術料|部品代|部品|整備代)(合)?計|\*{2,}|ご用命|お引き立て|概算金額|ご利用|ありがとう|メッセージ|アドバイザー/;
+const TOTAL_RE=/合計|総額|お支払|請求金額|ご.?求金額|ご請求|見積金額|御見積金額/;
+const KUBUN=/^(交換|一式|脱着|点検|調整|清掃|洗浄|取替|取付|施工|補充|工賃|技術料)$/;
+const WORK_END=/(交換|脱着|点検|清掃|調整|洗浄|取付|取替|診断|補充|塗装|施工|検査)$/;
+const OCR_VERB=/取.$|.替$/; // 「取替」の読み違い（取特・取持・服替…）
+const isKb=t=>KUBUN.test(t)||/^取.$/.test(t)||/^.替$/.test(t);
+const HDR_ONLY=/^(作業名|作業内容|作業明細|整備内容|整備明細|工賃|技術料|作業料|部品名|部品明細|部品代|備品代?|消耗品|品名|数量|単価|金額|合計|区分|コード|摘要|備考)+$/;
+const H_LAB=/作業名|作業内容|作業明細|整備内容|整備明細|工賃|技術料|作業料/;
+const H_PARTS=/部品名|部品明細|使用部品|交換部品|部品代|備品|消耗品/;
+const hasWord=s=>/[ぁ-んァ-ヶ一-龥A-Za-z]{2,}/.test(s);
+const isNumTok=t=>/^¥?-?\d[\d,]*(\.\d+)?円?$/.test(t);
+const toNum=t=>parseFloat(t.replace(/[¥,円]/g,""));
+const isQty=t=>/^\d{1,2}(\.\d{1,2})?$/.test(t);
+
+/* 写真の文字読み取り（OCR）のクセを直す：カンマがピリオドになる・罫線が「|」になる・「一式」が「ー式」になる など */
+/* 行の左の記号のゴミと、金額の右にある在庫欄の記号（J・Zなど）の読み取りゴミを落とす */
+function trimEdges(s){
+  const t=s.trim().replace(/^(?:[^ぁ-んァ-ヶ一-龥A-Za-z0-9¥(（*＊]|ー)+\s*/,"").split(/\s+/);
+  let last=-1;t.forEach((x,i)=>{if(/^¥?\d{1,3}(,\d{3})+円?$|^¥?\d{3,}円?$|^0$/.test(x))last=i});
+  if(last>0){const tail=t.slice(last+1);if(tail.length&&tail.some(x=>!/\d/.test(x))&&tail.every(x=>x.length<=4&&!/^(円|\d{3,})$/.test(x)))t.length=last+1}
+  return t.join(" ");
+}
+function cleanLine(s){
+  s=s.normalize("NFKC").replace(/[ \t]+/g," ");
+  s=s.replace(/[|｜│¦_~]/g," ").replace(/\\(?=\s?\d)/g,"¥");
+  s=s.replace(/(^|\s)ー式/g,"$1一式").replace(/(\S)(一式)(?=\s|$)/g,"$1 $2");
+  s=s.replace(/(\d)[tlI](?=[,.、]\s?\d{3})/g,"$11").replace(/(\d)[,.、]\s?[,.、]?(\d{3})(?!\d)/g,"$1,$2");
+  s=trimEdges(s);
+  s=s.replace(/(\d)\.(?=\s|$)/g,"$1");
+  // 区分の言葉（交換・一式・部品など）は、前後の語とくっつけないよう印をつけて守る
+  s=s.replace(/([^\s\d])(交換|一式|取替|脱着)(?=\s+[¥\d])/g,"$1 $2").replace(/(^|\s)部品(?=[^\s代名明])/g,"$1部品 ");
+  s=s.replace(/(^|\s)(交換|一式|取替|脱着|取付|点検|調整|清掃|洗浄|補充|施工|部品|取.|.替)(?=\s|$)/g,"$1\u0001$2\u0002");
+  s=s.replace(/([ぁ-んァ-ヶー一-龥々])\s+(?=[ぁ-んァ-ヶー一-龥々])/g,"$1");
+  s=s.replace(/[\u0001\u0002]/g,"");
+  return s.replace(/\s+/g," ").trim();
+}
+const workLike=n=>{const b=n.replace(/[（(][^）)]*[）)]$/,"").trim();return LAB_RE.test(n)||WORK_END.test(b)||OCR_VERB.test(b)};
+function splitRow(line){
+  const g=line.match(/^(.*?[^\d,¥\s.])(¥\d+|\d{1,3}(?:,\d{3})+)\s*円?$/);
+  if(g&&!isNumTok(line.split(" ").pop()))line=g[1]+" "+g[2];
+  let tk=line.split(" "),nt=[],partTok=false,kb=null;
+  // 区分の言葉（部品・交換・一式など）の位置を基準に、その右側の数字を読む（途中に読み違いの文字があっても無視できる）
+  const pi=tk.findIndex(t=>t==="部品"||t==="部品代"),ki=tk.findIndex((t,i)=>i>=1&&isKb(t));
+  const cuts=[pi,ki].filter(x=>x>=0);
+  if(cuts.length){
+    const k=Math.min(...cuts);
+    nt=tk.slice(k+1).filter(isNumTok).slice(-3);
+    partTok=pi>=0;
+    kb=ki>=0&&(pi<0||ki<pi)?tk[ki]:null;
+    tk=tk.slice(0,k);
+  }else{
+    while(tk.length&&nt.length<3&&isNumTok(tk[tk.length-1]))nt.unshift(tk.pop());
+  }
+  const keep=tk;
+  while(keep.length>1&&/^([A-Z]{0,3}\d{3,}[A-Z0-9]*|[A-Z]{4,5}|[A-Z]\d+|\d{1,2}|[*＊・●○■□◆◇])$/.test(keep[0]))keep.shift();
+  let name=keep.join(" ").replace(/^[\s・●○■□◆◇\-.．)）]+/,"").replace(/[×x]\s*\d*$/i,"").replace(/[\s。、．.]+$|ーー+$/,"").trim();
+  if(name&&!hasWord(name))name="";
+  return {name,nt,nums:nt.map(toNum),kb,partTok};
+}
+/* 数字の並びから、数量・部品代・技術料を判断する */
+function interpret(p,blockDoc,partsFirst){
+  const v=p.nums,n=v.length,t=p.nt,o={qty:1,parts:null,labor:null,amount:null,kind:null};
+  const kbWork=!!p.kb;
+  if(n===3){
+    if(isQty(t[0])){
+      const [a,b,c]=v;
+      if(Math.abs(a*b-c)<=Math.max(2,c*0.02)){o.qty=a;o.parts=c;o.kind="parts"}   // 数量×単価＝金額 → 部品
+      else{o.qty=a;o.parts=b;o.labor=c}                                           // 数量・部品代・技術料 が1行に並ぶ書式
+    }else o.amount=v[2];
+  }else if(n===2){
+    if(isQty(t[0])){o.qty=v[0];o.amount=v[1];o.kind=kbWork?"labor":"parts"}
+    else if(v[0]===v[1])o.amount=v[1];
+    else if(workLike(p.name)||kbWork||(blockDoc&&partsFirst!=null)){ // 金額が2つ：列の順（見出しで判断）に当てはめる
+      if(partsFirst){o.parts=v[0];o.labor=v[1]}else{o.labor=v[0];o.parts=v[1]}
+    }else o.amount=v[1];
+  }else if(n===1){
+    o.amount=v[0];
+    if(p.partTok)o.kind="parts";
+    else if(blockDoc)o.kind="labor"; // 作業行＋部品行の書式：部品欄のない金額は技術料
+  }
+  if(p.partTok&&o.kind==null&&o.parts==null&&o.amount!=null)o.kind="parts";
+  return o;
+}
+function headerInfo(line){
+  const L=H_LAB.exec(line),P=H_PARTS.exec(line);
+  if(!L&&!P)return null;
+  if(L&&P)return {cols:L.index<P.index?["labor","parts"]:["parts","labor"],mode:null};
+  return {cols:null,mode:L?"labor":"parts"};
+}
+function parseEstimate(text){
+  const lines=String(text||"").split(/\r?\n/).map(cleanLine).filter(Boolean);
+  // 「部品」の区分欄や小数の数量（1.00 など）が何行もあれば、「作業行＋その下の部品行」の書式とみなす
+  let dec=0,pt=0;
+  for(const l of lines){const p=splitRow(l);if(p.partTok)pt++;if(p.nt.length>=2&&/^\d{1,2}\.\d{1,2}$/.test(p.nt[0]))dec++}
+  let tri=0;for(const l of lines){const p=splitRow(l);if(p.nums.length===3&&isQty(p.nt[0])&&p.nums[0]<10&&Math.abs(p.nums[0]*p.nums[1]-p.nums[2])>Math.max(2,p.nums[2]*0.02))tri++}
+  const blockDoc=pt>=2||dec>=2||tri>=3;
+  const rows=[];let total=null,laborTot=null,partsTot=null,pending="",mode=null,cols=null,colHdr=false,blk=0,cur=null,partsFirst=tri>=3?true:null;
+  const push=o=>rows.push(o);
+  for(const line of lines){
+    // 列の見出し行（例：「個数 部品・油脂 技術料 計」）：部品と技術料のどちらが左かを覚える
+    if(!/\d/.test(line)&&line.includes("部品")&&line.includes("技術")){partsFirst=line.indexOf("部品")<line.indexOf("技術");continue}
+    if(!/\d/.test(line)&&line.length<40&&HDR_ONLY.test(line.replace(/[\s・,，/（）()]/g,""))){
+      const h=headerInfo(line);
+      if(h){pending="";if(h.cols){cols=h.cols;mode=null;colHdr=/合計|計|金額/.test(line)}else{mode=h.mode;cols=null}continue}
+    }
+    if(!line.includes("技術料部品")){
+      const a=line.match(/技術料(?:合)?計\D{0,6}(\d[\d,]*)/),b=line.match(/部品(?:代|合)?計\D{0,6}(\d[\d,]*)/);
+      if(a)laborTot=toNum(a[1]);if(b)partsTot=toNum(b[1]);
+    }
+    if(/合|代.{0,2}計/.test(line)){const v=splitRow(line).nums;if(v.length===3&&v[0]>0&&v[1]>0&&v[0]+v[1]===v[2]){partsTot=v[0];laborTot=v[1]}}
+    if(TOTAL_RE.test(line)&&!/小計/.test(line)){
+      const p=splitRow(line);
+      if(p.nums.length){const x=p.nums[p.nums.length-1];if(total==null||x>total)total=x}
+      pending="";mode=null;cur=null;continue;
+    }
+    if(/小計/.test(line)){mode=null;cur=null;pending="";continue}
+    if(SKIP_RE.test(line)||/代金|^[^ぁ-んァ-ヶ一-龥]{0,3}[ホポネ玉米氷水※来本]{2}.{0,3}小/.test(line)){if(/小/.test(line))cur=null;pending="";continue}
+    // 横並び：「作業名 工賃 部品名 部品代」が1行に入っている
+    const sb=line.match(/^(.+?[^\d,\s])\s+¥?(\d[\d,]*)円?\s+([^\d¥\s].*?[^\d,\s])\s+¥?(\d[\d,]*)円?$/);
+    if(sb&&hasWord(sb[1])&&hasWord(sb[3])&&(sb[2].includes(",")||toNum(sb[2])>=100)){
+      let lk="labor";
+      if(workLike(sb[1])&&!workLike(sb[3]))lk="labor";else if(workLike(sb[3])&&!workLike(sb[1]))lk="parts";else if(cols)lk=cols[0];
+      const nn=s=>s.trim().replace(/\s+(交換|一式|取替|脱着|取付|点検|調整|清掃|洗浄|補充|施工)$/,"");
+      push({name:nn(sb[1]),qty:1,amount:toNum(sb[2]),kind:lk,raw:line});
+      push({name:nn(sb[3]),qty:1,amount:toNum(sb[4]),kind:lk==="labor"?"parts":"labor",raw:line});
+      pending="";continue;
+    }
+    const p=splitRow(line);
+    // 数字がない行：作業名の見出し（例：「エンジンオイル 交換」）
+    if(!p.nums.length){
+      if(p.name&&hasWord(p.name)&&(p.kb||workLike(p.name))&&!FEE_RE.test(p.name)){
+        pending="";cur=++blk;push({name:p.name,qty:1,parts:null,labor:null,blk:cur,head:true,raw:line});continue;
+      }
+      if(/^(品名|項目|摘要|名称|数量|単価|金額|コード)/.test(line))continue;
+      if(/[ぁ-んァ-ヶ一-龥]{2,}/.test(line)&&line.length<30)pending=line;
+      continue;
+    }
+    // 小さい数字が1つだけの行（ページ番号など）は読み飛ばす
+    if(p.nums.length===1&&!/[,¥円]/.test(p.nt[0])&&p.nums[0]<100&&!(p.nums[0]===0&&p.name&&(p.kb||workLike(p.name))))continue;
+    let name=p.name||pending;pending="";
+    if(!name)continue;
+    // 金額が複数列：「作業名 工賃 部品代 合計」
+    if(cols&&p.nums.length>=2&&p.nums.every(n=>n>=100)){
+      const order=cols.slice();if(colHdr)order.push("total");
+      const n=p.nums.length;
+      if(n===2&&colHdr&&p.nums[0]===p.nums[1]){push({name,qty:1,amount:p.nums[0],kind:workLike(name)?"labor":null,raw:line});continue}
+      if(n===order.length||n===order.length-1){
+        const val={};order.slice(0,n).forEach((k,i)=>{val[k]=p.nums[i]});
+        if(val.labor!=null)push({name,qty:1,amount:val.labor,kind:"labor",raw:line});
+        if(val.parts!=null)push({name,qty:1,amount:val.parts,kind:"parts",raw:line});
+        continue;
+      }
+    }
+    const o=interpret({...p,name},blockDoc,partsFirst);
+    if(/部品代|備品|消耗品/.test(name))o.kind="parts";
+    else if(LAB_RE.test(name))o.kind="labor";
+    // 税金・諸費用・基本工賃
+    if(FEE_RE.test(name)){
+      const amt=(o.parts||0)+(o.labor||0)+(o.amount||0);
+      const fl=!TAX_RE.test(name)&&(o.kind||mode)==="labor";
+      push({fee:true,name,qty:1,parts:fl?null:amt,labor:fl?amt:null,raw:line});
+      cur=null;continue;
+    }
+    // 作業行と部品行を1項目にまとめる
+    if(o.parts!=null&&o.labor!=null){ // 数量・部品代・技術料が1行
+      cur=++blk;push({name,qty:o.qty,parts:o.parts,labor:o.labor,blk:cur,head:true,raw:line});continue;
+    }
+    const kind=o.kind||mode;
+    if(blockDoc&&!mode){
+      if(kind==="parts"){
+        if(cur!=null)push({name,qty:o.qty,parts:o.amount??o.parts,labor:null,blk:cur,raw:line});
+        else push({name,qty:o.qty,amount:o.amount??o.parts,kind:"parts",raw:line});
+      }else{
+        cur=++blk;push({name,qty:1,parts:null,labor:o.amount,blk:cur,head:true,raw:line});
+      }
+      continue;
+    }
+    push({name,qty:o.qty,amount:o.amount??o.parts??o.labor,kind,raw:line});
+  }
+  return {rows,total,laborTot,partsTot};
+}
+function stripLab(n){
+  return n.replace(/[（(]?(交換|取替|取付|脱着)?(工賃|技術料|作業料|工料|施工料|脱着料|交換料)[）)]?/g,"").replace(/脱着/g,"").replace(/[・\s]+$/,"").trim();
+}
+function lookup(name){
+  const n=stripLab(name)||name;
+  // 見つからないときは、文字読み取りのクセ（同じ字の重なり・パとバの取り違え）を直して探し直す
+  const f=n.replace(/(.)\1+/g,"$1").replace(/ワイ[ハバパ]ー?/g,"ワイパー").replace(/(フィルタ|バッテリ)(?!ー)/g,"$1ー").replace(/ラハー/g,"ラバー");
+  return DICT.find(e=>e.re.test(n))||DICT.find(e=>e.re.test(f))||null;
+}
+function feeName(n){
+  if(/[重直]量[税科]|量税/.test(n))return "自動車重量税";
+  if(/自.{1,2}責|賠.{0,2}保険/.test(n))return "自賠責保険料";
+  if(/印紙|紙代|代.?[等和]$/.test(n))return "検査手数料（印紙代）";
+  if(/保険/.test(n))return "自賠責保険料";
+  return n;
+}
+function feeComment(n){
+  if(/[重直]量[税科]|量税/.test(n))return "法律で決まっている費用です。どのお店でも同額です。";
+  if(/自.{1,2}責|賠.{0,2}保険/.test(n))return "加入が義務の保険料です。";
+  if(/印紙|紙代|検査(手数料|料)/.test(n))return "検査を受けるための法定手数料です。";
+  if(/基本/.test(n))return "車検の検査・書類作成にあたる基本料金です。";
+  return "車検・点検に付随する費用です。";
+}
+/* ===== 車の情報：初度登録日と走行距離から、年間の平均走行距離を出す =====
+   一般的な平均は年1万km。7,000km以下＝少なめ／15,000km以上＝多め。
+   少なめ：バッテリーの交換目安を少し早め、タイヤ・ブレーキパッドは少し長めに。多めは、その逆。 */
+const AVG_KM=10000,LOW_KM=7000,HIGH_KM=15000;
+function parseReg(s){
+  s=String(s||"").normalize("NFKC").trim();if(!s)return null;
+  let y,m,a;
+  if(a=s.match(/(令和|平成|昭和|R|H|S)\s*(元|\d{1,2})\s*[.\-\/年]?\s*(\d{1,2})/i)){
+    const k=a[1].toUpperCase(),base=(k==="令和"||k==="R")?2018:(k==="平成"||k==="H")?1988:1925;
+    y=base+(a[2]==="元"?1:Number(a[2]));m=Number(a[3]);
+  }else if(a=s.match(/(\d{4})\s*[-\/.年]\s*(\d{1,2})/)){y=Number(a[1]);m=Number(a[2])}
+  else return null;
+  if(!(m>=1&&m<=12&&y>=1950))return null;
+  return new Date(y,m-1,1);
+}
+function carCtx(){
+  const km=parseFloat($("km").value),d=parseReg($("reg").value);
+  let annual=null;
+  if(d&&km>=0){const yrs=(Date.now()-d.getTime())/31557600000;if(yrs>=0.5)annual=km/yrs}
+  const band=annual==null?"mid":annual<=LOW_KM?"low":annual>=HIGH_KM?"high":"mid";
+  return {km:isNaN(km)?"":km,ykm:annual,band};
+}
+function avgText(){
+  const c=carCtx();
+  if(c.ykm==null)return $("reg").value.trim()&&!parseReg($("reg").value)?"初度登録日を読み取れませんでした。例：2018-04、H30.04、令和2年9月":"";
+  const a=Math.round(c.ykm).toLocaleString("ja-JP");
+  return `年間の平均走行距離：約${a}km（一般的な目安は年10,000km。`+(c.band==="low"?"やや少なめです）":c.band==="high"?"やや多めです）":"ほぼ平均的です）");
+}
+const ADJ_NOTE={
+  batt:{low:"充電が足りず弱りやすい傾向を見て、交換目安を少し早めにしています。",high:"よく充電される傾向を見て、交換目安を少し長めにしています。"},
+  tire:{low:"溝が減りにくい傾向を見て、交換目安を少し長めにしています。溝の残りが3.0mm以下になったら交換がおすすめです。1.6mm未満は車検不合格です。",high:"溝が減りやすい傾向を見て、交換目安を少し早めにしています。"},
+  pad:{low:"ブレーキパッドが減りにくい傾向を見て、交換目安を少し長めにしています。",high:"ブレーキパッドが減りやすい傾向を見て、交換目安を少し早めにしています。"}
+};
+const pickIv=(e,ctx)=>(!e.dir||(ctx.band||"mid")==="mid")?e.iv:(ctx.band===e.dir?e.ivS:e.ivL);
+function tune(e,ctx){
+  const out=[],band=ctx.band||"mid",km=ctx.ykm?Math.round(ctx.ykm).toLocaleString("ja-JP"):"";
+  if(e.us)out.push(e.us);
+  if(e.dir&&band!=="mid"&&ADJ_NOTE[e.id])out.push(`年間の走行距離が${band==="low"?"少なめ":"多め"}（約${km}km）のため、${ADJ_NOTE[e.id][band]}`);
+  else if(e.tg.includes("time")&&band==="low")out.push(`年間の走行距離が少なめ（約${km}km）でも、時間とともに劣化するため、距離より経過期間を目安にすると安心です。`);
+  return out.join(" ");
+}
+function analyze(text,ctx){
+  const {rows,total,laborTot,partsTot}=parseEstimate(text);
+  let groups=[];
+  const normBase=n=>(stripLab(n)||n).replace(/(交換|取替え?|取り替え|脱着|点検|清掃|調整|洗浄|取付)/g,"").replace(/\s/g,"");
+  rows.forEach(r=>{
+    if(r.fee){groups.push({fee:true,name:r.name,qty:1,parts:r.parts??null,labor:r.labor??null,raw:[r.raw]});return}
+    if(r.blk!=null){ // 作業行＋その下の部品行
+      let g=groups.find(x=>x.blk===r.blk);
+      if(!g){g={blk:r.blk,e:null,name:"",qty:1,parts:null,labor:null,raw:[],pn:[],np:0};groups.push(g)}
+      if(r.head)g.name=r.name;else{g.pn.push(r.name);if(!g.name)g.name=r.name}
+      if(r.labor!=null)g.labor=(g.labor||0)+r.labor;
+      if(r.parts!=null){g.parts=(g.parts||0)+r.parts;g.np++;g.qty=r.qty}
+      g.raw.push(r.raw);return;
+    }
+    const e=lookup(r.name),base=normBase(r.name);
+    let slot=r.kind;
+    if(!slot){ // 見出しも「工賃」の文字もない行：作業名らしい言葉で終わり、先に部品だけの項目があれば、その工賃とみなす
+      const waiting=groups.some(x=>!x.fee&&x.blk==null&&(x.base===base||(e&&x.e===e))&&x.parts!=null&&x.labor==null);
+      slot=(workLike(r.name)&&waiting)?"labor":"parts";
+    }
+    const lab=slot==="labor";
+    let g=groups.find(x=>!x.fee&&x.blk==null&&x.base===base&&x[slot]==null);
+    if(!g&&e)g=groups.find(x=>!x.fee&&x.blk==null&&x.e===e&&x[slot]==null);
+    if(!g){g={e,base,name:"",qty:r.qty,parts:null,labor:null,raw:[]};groups.push(g)}
+    g[slot]=(g[slot]||0)+r.amount;
+    g.raw.push(r.raw);
+    if(!lab||!g.name)g.name=g.name&&lab?g.name:r.name;
+    if(!lab)g.qty=r.qty;
+  });
+  groups=groups.filter(g=>g.fee||g.parts!=null||g.labor!=null);
+  groups.forEach(g=>{
+    if(g.blk!=null){g.e=lookup(g.name)||g.pn.map(lookup).find(Boolean)||null;if(g.np!==1)g.qty=1}
+  });
+  const items=groups.map(g=>{
+    if(g.fee)return {name:feeName(g.name),qty:g.qty,parts_price:g.parts,labor_price:g.labor,category:"fees",level:"must",priority:1,comment:feeComment(g.name),confidence:"high"};
+    const e=g.e,hit=ESC_RE.exec(g.raw.join(" "));
+    if(!e){
+      const orig=ORIG_RE.test(g.name),laborOnly=g.parts==null;
+      return {name:g.name,is_original:orig,qty:g.qty,parts_price:g.parts,labor_price:g.labor,category:orig?"care":"consumable",level:"ask",priority:4,
+        comment:orig?"ディーラー独自のメニューの可能性があります。見積書だけでは内容が分かりません。メカニックの説明を聞いて、納得してお選びください。"
+          :laborOnly?"技術料のみの項目です。作業の内容を、メカニックに教えてもらうと安心です。"
+          :"一覧にない項目です。内容と必要な理由を、メカニックに教えてもらうと納得しやすくなります。",
+        ask:orig?"何を施工し、効果はどのくらい続きますか？ 車検や安全との関係はありますか？":"どのような内容の作業ですか？ 教えていただけますか？",
+        reason:"一覧にない項目のため、内容を判断できません。",confidence:"low"};
+    }
+    const must=e.esc&&hit&&(e.lv==="safe");
+    return {name:g.name,qty:g.qty,parts_price:g.parts,labor_price:g.labor,
+      category:must?"required":e.cat,level:must?"must":e.lv,priority:must?1:e.pri,
+      comment:(must?`見積書に「${hit[0]}」という記載があります。車検に適合しない可能性があります。`:"")+(e.cm?(must?" ":"")+e.cm:""),
+      next_shaken:e.nx||null,ask:e.ask||null,reason:e.rs||"",interval:pickIv(e,ctx),ivl:e.ivl||null,note:e.nt||null,usage_note:tune(e,ctx)||null,
+      status:"unknown",signs:e.sg||null,risk:e.rk||null,confidence:"medium"};
+  });
+  // 検算：見積書に印字された「技術料計」「部品代計」と、読み取った金額の合計を照らし合わせる
+  const core=items.filter(i=>i.category!=="fees"),sum=k=>core.reduce((s,i)=>s+(i[k]||0),0);
+  const fmt=n=>"¥"+Math.round(n).toLocaleString("ja-JP");
+  const notes=[];
+  if(partsTot!=null&&Math.abs(sum("parts_price")-partsTot)>1)notes.push(`部品代計：見積書 ${fmt(partsTot)} ／ 読み取り ${fmt(sum("parts_price"))}`);
+  // 定期点検・継続検査の工賃を技術料計に含める書式もあるので、含めた合計が合えば差なしとする
+  const feeLab=items.filter(i=>i.category==="fees"&&!/事務/.test(i.name)).reduce((s,i)=>s+(i.labor_price||0),0);
+  if(laborTot!=null&&Math.abs(sum("labor_price")-laborTot)>1&&Math.abs(sum("labor_price")+feeLab-laborTot)>1)notes.push(`技術料計：見積書 ${fmt(laborTot)} ／ 読み取り ${fmt(sum("labor_price"))}（点検・検査の基本工賃を別に数える書式では、差が出ます）`);
+  const low=core.filter(i=>i.confidence==="low").length;
+  if(core.length>=3&&low/core.length>=0.6)notes.unshift("【注意】一覧にない・名前が読み取れない項目が多い写真です。文字の読み取りがうまくいっていない可能性があります。明るい場所でまっすぐ撮り直すか、「読み取った文字を直す」で直してお試しください。");
+  const calc=notes.filter(n=>n.startsWith("部品代計")||n.startsWith("技術料計"));
+  const out=[];
+  if(notes[0]&&notes[0].startsWith("【注意】"))out.push(notes.shift());
+  if(calc.length)out.push("【検算】"+calc.join("、")+"。差がある場合は、読み違いや読み落としがないか、金額をご確認ください。");
+  return {items,total,summary:makeSummary(items),checkNote:out.join(" ")};
+}
+function makeSummary(its){
+  const core=its.filter(i=>i.category!=="fees");
+  const nm=k=>{const a=core.filter(i=>i.level===k);return a.length?a.slice(0,3).map(i=>"「"+i.name.replace(/\s*(交換|取替)$/,"")+"」").join("、")+(a.length>3?"など":""):""};
+  const p=["（あらかじめ用意した一般的な目安の一覧にもとづく自動整理です）お店の提案は、乗り方や車の状態を実際に見たうえでのものです。"];
+  if(nm("must"))p.push(`${nm("must")}は、車検に適合しない可能性があるため、まずお店の説明を聞いてみましょう。`);
+  if(nm("safe"))p.push(`${nm("safe")}は、走行の安全に関わる項目です。状態をメカニックに教えてもらうと安心です。`);
+  if(nm("soon"))p.push(`${nm("soon")}は、一般的な交換目安をもとに、交換をおすすめする項目です。`);
+  if(nm("ask"))p.push(`${nm("ask")}は、見積書だけでは内容が分からないため、お店に内容を聞いてみましょう。`);
+  if(nm("opt"))p.push(`${nm("opt")}は任意のメニューです。内容と効果を確認してお選びください。`);
+  return p.join("");
+}
+
+/* ===== 写真の文字読み取り（ブラウザ内で動くOCR・Tesseract.js。登録・費用なし） ===== */
+let tessP=null,ocrWorker=null,stopFlag=false,ocrDone=false,chkNote="",cancelOcr=null,fromOcr=false;
+function loadTess(){
+  if(window.Tesseract)return Promise.resolve();
+  if(!tessP)tessP=new Promise((res,rej)=>{
+    const s=document.createElement("script");
+    s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+    s.onload=res;s.onerror=()=>{tessP=null;rej(new Error("load"))};
+    document.head.appendChild(s);
+  });
+  return tessP;
+}
+async function ocr(blobs,onp){
+  await loadTess();
+  const w=await Tesseract.createWorker("jpn",1,{logger:m=>{if(m.status==="recognizing text")onp(m.progress)}});
+  ocrWorker=w;
+  try{
+    if(stopFlag)throw new Error("stop");
+    await w.setParameters({tessedit_pageseg_mode:"6",preserve_interword_spaces:"1",user_defined_dpi:"200"});
+    const out=[];
+    for(const b of blobs){const {data}=await w.recognize(b);out.push(data.text)}
+    return out.join("\n");
+  }finally{ocrWorker=null;try{await w.terminate()}catch(e){}}
+}
+// 写真を選び直したら、前の写真の文字と結果は消す（項目が二重になったり、古い結果が残ったりしないように）
+$("file").addEventListener("change",()=>{
+  ocrDone=false;
+  if(fromOcr){$("txt").value="";fromOcr=false}
+  $("result").classList.add("hide");$("bar").classList.add("hide");
+});
+/* メーター：年間の平均走行距離を、0〜20,000kmの目盛りで表す（7,000km／15,000kmに目印） */
+const G_MAX=20000,G_R=110,G_CX=155,G_CY=130;
+const gPos=p=>{const a=(135+270*p)*Math.PI/180;return [G_CX+G_R*Math.cos(a),G_CY+G_R*Math.sin(a)]};
+(function(){const NS="http://www.w3.org/2000/svg",g=$("gTicks");
+  [LOW_KM,HIGH_KM].forEach(v=>{const p=v/G_MAX,a=(135+270*p)*Math.PI/180,c=Math.cos(a),n=Math.sin(a),l=document.createElementNS(NS,"line");
+    l.setAttribute("x1",G_CX+(G_R-14)*c);l.setAttribute("y1",G_CY+(G_R-14)*n);l.setAttribute("x2",G_CX+(G_R-26)*c);l.setAttribute("y2",G_CY+(G_R-26)*n);g.appendChild(l)})})();
+function drawGauge(){
+  const c=carCtx(),arc=$("gArc"),dot=$("gDot"),num=$("gNum"),band=$("gBand");
+  arc.classList.toggle("off",c.ykm==null);
+  if(c.ykm==null){arc.setAttribute("stroke-dasharray","0 100");dot.classList.add("hide");num.textContent="―";band.textContent="";band.className="";return}
+  const p=Math.min(c.ykm/G_MAX,1),xy=gPos(p);
+  arc.setAttribute("stroke-dasharray",(Math.max(p*75,.01))+" 100");
+  arc.setAttribute("stroke",c.band==="high"?"#ffb01f":"url(#gg)");
+  dot.setAttribute("cx",xy[0]);dot.setAttribute("cy",xy[1]);dot.classList.remove("hide");
+  num.textContent=Math.round(c.ykm).toLocaleString("en-US");
+  band.textContent=c.band==="low"?"少なめ":c.band==="high"?"多め":"ほぼ平均";band.className=c.band==="high"?"hi":"";
+}
+["reg","km"].forEach(id=>$(id).addEventListener("input",()=>{$("avg").textContent=avgText();drawGauge()}));
+drawGauge();
+$("go").addEventListener("click",async()=>{
+  stopFlag=false;setBusy(true);
+  try{
+    if(files.length&&!ocrDone){
+      $("status").textContent="写真の文字を読み取り中…（初回は読み取り用データの読み込みで、少し時間がかかります）";
+      let t;
+      try{ // 「中止」を押したら、読み取りの完了を待たずに抜ける
+        const stopped=new Promise((_,rej)=>{cancelOcr=()=>rej(new Error("stop"))});
+        t=await Promise.race([stopped,ocr(files,p=>{if(!stopFlag)$("status").textContent="写真の文字を読み取り中… "+Math.round(p*100)+"%"})]);
+      }
+      catch(err){
+        $("status").textContent=stopFlag?"中止しました。":"文字の読み取り機能を読み込めませんでした。ネット接続をご確認のうえ、もう一度お試しいただくか、写真の文字をコピーして下の欄に貼り付けてください。";
+        return;
+      }
+      if(stopFlag){$("status").textContent="中止しました。";return}
+      ocrDone=true;
+      const prev=$("txt").value.trim();
+      $("txt").value=(prev?prev+"\n":"")+(t||"").trim();fromOcr=true;
+    }
+    const res=analyze($("txt").value,carCtx());
+    if(!res.items.length){$("status").textContent="項目を読み取れませんでした。明るい場所でピントを合わせて撮り直すか、「読み取った文字を直す」で直して、もう一度「診断する」を押してください。";return}
+    items=res.items.map(normalize);origTotal=items.reduce((s,i)=>s+tot(i),0);deleted=[];
+    estTotal=res.total;
+    $("summary").textContent=res.summary;chkNote=res.checkNote;
+    $("status").textContent=items.length+"件の項目を整理しました。写真の読み違い（品名・金額）がないか、各項目の品名と金額を、紙の見積書と見比べてください。文字を直して、もう一度「診断する」も押せます。";
+    show();
+  }finally{setBusy(false)}
+});
+$("stop").addEventListener("click",()=>{stopFlag=true;if(cancelOcr)cancelOcr();if(ocrWorker)ocrWorker.terminate()});
+
+function num(v){if(v===null||v===undefined||v==="")return null;const n=Number(v);return Number.isFinite(n)?n:null}
+function normalize(o){
+  const cat=CATS[o.category]?o.category:"consumable";
+  let lv=LV[o.level]?o.level:"ask";
+  let cm=o.comment||"";
+  if(cat==="required")lv="must";
+  if(lv==="opt"&&cat!=="care"&&cat!=="fees"&&SAFETY.test(o.name||"")){
+    lv="ask";cm=(cm?cm+" ":"")+"安全に関わる部品のため、状態をメカニックに教えてもらうと安心です。";
+  }
+  return {id:++uid,name:String(o.name||"（名称不明）"),orig:!!o.is_original,qty:Number(o.qty)||1,
+    parts:num(o.parts_price),labor:num(o.labor_price),cat,
+    pri:Math.min(5,Math.max(1,parseInt(o.priority)||3)),lv,cm,
+    next:o.next_shaken||"",ask:o.ask||"",reason:o.reason||"",interval:o.interval||"",ivl:o.ivl||"",nt:Array.isArray(o.note)?o.note:[],
+    status:ST[o.status]?o.status:"unknown",signs:o.signs||"",risk:o.risk||"",usage:o.usage_note||"",
+    conf:["high","medium","low"].includes(o.confidence)?o.confidence:"medium",memo:"",on:true,open:false};
+}
+
+/* ---------- 表示 ---------- */
+function show(){finalOpen=false;skipOpen=false;delOpen=false;$("result").classList.remove("hide");$("bar").classList.remove("hide");render()}
+function searchUrl(it){
+  const q=(it.name+" 交換目安 メーカー公式").trim();
+  return "https://www.google.com/search?q="+encodeURIComponent(q);
+}
+function totTxt(it){return hasPrice(it)?yen(tot(it)):"金額未入力"}
+function brkTxt(it){
+  if(it.parts==null&&it.labor!=null)return "技術料のみ "+yen(it.labor);
+  const a=[];
+  if(it.parts!=null)a.push("部品 "+yen(it.parts));
+  if(it.labor!=null)a.push("技術料 "+yen(it.labor));
+  return a.join(" ＋ ");
+}
+function itemHtml(it){
+  const c=LV[it.lv];
+  const opts=Object.keys(CATS).filter(k=>k!=="fees").map(k=>`<option value="${k}"${k===it.cat?" selected":""}>${CATS[k].label}</option>`).join("");
+  const hl=t=>`<span class="vl"><span class="hl">${esc(t)}</span></span>`;
+  const det=[
+    !it.interval&&`<p><span class="k">交換の目安：</span>${hl("確実な目安を出せませんでした。整備手帳で確認してください")}</p>`,
+    it.signs&&`<p><span class="k">交換サイン：</span>${hl(it.signs)}</p>`,
+    it.risk&&`<p><span class="k">放置すると：</span>${hl(it.risk)}</p>`,
+    it.reason&&`<p><span class="k">優先度の理由：</span>${hl(it.reason)}</p>`,
+    it.skip&&`<label class="f" style="margin:8px 0 0">見送りのメモ<textarea data-a="memo" placeholder="例：半年後に交換する／〇〇までには交換する">${esc(it.memo)}</textarea></label>`,
+    `<p><a href="${searchUrl(it)}" target="_blank" rel="noopener noreferrer">公式情報を検索して確認 ↗</a></p>`
+  ].filter(Boolean).join("");
+  const risky=!it.on&&(it.lv==="must"||it.lv==="safe");
+  const warn=risky?`<div class="alert">⚠ ${it.lv==="must"?"車検に適合しない可能性がある項目です。":"走行の安全に関わる項目です。"}外す前に、メカニックの説明を聞くと安心です。</div>`:"";
+  return `<div class="item${it.on?"":" off"}${it.open?" open":""}" data-id="${it.id}" style="--c:var(${c.v})">
+    <div class="top">
+      <input type="checkbox" data-a="chk"${it.on?" checked":""} aria-label="含める">
+      <div class="nm">${esc(it.name)}${it.qty>1?` <span class="mini">×${it.qty}</span>`:""}</div>
+      <div class="itot">${totTxt(it)}</div>
+      <span class="chev">▼</span>
+    </div>
+    <div class="sub1"><span class="tag v-${it.lv}">${c.label}</span>${it.skip?`<span class="tag v-ask">見送り中</span>`:risky?`<span class="tag v-must">⚠ 外しています</span>`:""}</div>
+    <div class="more">
+        <div class="tags">
+      ${it.orig?`<span class="tag orig">独自メニュー</span>`:""}
+      ${it.status!=="unknown"?`<span class="tag ${it.status}">${ST[it.status]}</span>`:""}
+      ${it.conf==="low"?`<span class="tag lowc">要確認</span>`:""}
+      <select class="cat" data-a="cat">${opts}</select>
+    </div>
+    ${it.cm?`<div class="say">${esc(it.cm)}</div>`:""}
+    ${it.interval?`<div class="guide"><span class="k">${it.ivl||"一般的な交換目安"}：</span>${hl(it.interval)}</div>`:""}
+    ${it.usage?`<div class="guide"><span class="k">乗り方による違い：</span>${hl(it.usage)}</div>`:""}
+    ${(it.nt||[]).map(n=>{const k=n.indexOf("：");return k>0?`<div class="guide"><span class="k">${esc(n.slice(0,k+1))}</span>${hl(n.slice(k+1))}</div>`:`<div class="guide">${hl(n)}</div>`}).join("")}
+    ${warn}
+    <div class="det" style="margin-left:32px">${det}</div>
+    <div style="margin:10px 0 0 32px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" data-a="skip">${it.skip?"見送りを取り消す":"見送り"}</button><button class="btn small" data-a="del">この項目を削除</button></div>
+    </div>
+  </div>`;
+}
+function feesHtml(){
+  const f=feeItems();
+  if(!f.length)return "";
+  const lines=f.map(i=>`<div class="fl" data-fid="${i.id}"><div class="fn">${esc(i.name)}${i.cm?`<div class="mini">${esc(i.cm)}</div>`:""}</div><div class="fa"><span class="mini">¥</span><input type="number" inputmode="numeric" data-a="feeamt" value="${hasPrice(i)?tot(i):""}" placeholder="金額"></div></div>`).join("");
+  return `<div class="grp"><div class="grp-h"><b style="color:var(--fee)">必ず必要な費用</b></div>
+    <div class="item${feesOpen?" open":""}" id="feesrow" style="--c:var(--fee)">
+      <div class="top"><span class="ck">✓</span><div class="nm">税金・諸費用・車検／点検の基本費用</div><div class="itot" id="feesTot">${yen(feesSum())}</div><span class="chev">▼</span></div>
+      <div class="sub1"><span class="tag">${f.length}項目の合計</span></div>
+      <div class="more"><div class="mini" style="margin:8px 0 2px 32px">法定費用や、車検・点検そのものの基本工賃です。金額はタップして直せます。</div><div style="margin-left:32px">${lines}</div></div>
+    </div></div>`;
+}
+function render(){
+  let html=feesHtml();
+  if(view==="lv"){
+    ORDER.forEach((k,n)=>{
+      const g=items.filter(i=>i.cat!=="fees"&&i.lv===k).sort((a,b)=>a.pri-b.pri);
+      if(!g.length)return;
+      html+=`<div class="grp"><div class="grp-h"><b style="color:var(${LV[k].v})">${n+1}. ${LV[k].full}</b><small data-sub="${k}"></small></div>${g.map(itemHtml).join("")}</div>`;
+    });
+  }else{
+    for(const k of Object.keys(CATS)){
+      if(k==="fees")continue;
+      const g=items.filter(i=>i.cat===k).sort((a,b)=>ORDER.indexOf(a.lv)-ORDER.indexOf(b.lv)||a.pri-b.pri);
+      if(!g.length)continue;
+      html+=`<div class="grp"><div class="grp-h"><b style="color:var(${CATS[k].v})">${CATS[k].label}</b><small data-sub="${k}"></small></div>${g.map(itemHtml).join("")}</div>`;
+    }
+  }
+  $("list").innerHTML=html;totals();carry();renderFinal();
+}
+function totals(){
+  const core=items.filter(i=>i.cat!=="fees");
+  const on=core.filter(i=>i.on);
+  const sum=on.reduce((s,i)=>s+tot(i),0)+feesSum();
+  const unk=on.filter(i=>!hasPrice(i)).length;
+  $("total").textContent=yen(sum);
+  $("cnt").textContent=`${on.length}/${core.length}件＋必ず必要な費用`+(unk?`・金額未入力${unk}件`:"");
+  const risky=core.filter(i=>!i.on&&(i.lv==="must"||i.lv==="safe")).length;
+  $("wl").classList.toggle("hide",!risky);
+  if(risky)$("wl").textContent=`⚠ 車検・安全に関わる項目を外しています（${risky}件）`;
+  const keys=view==="lv"?ORDER:Object.keys(CATS).filter(k=>k!=="fees"),fld=view==="lv"?"lv":"cat";
+  for(const k of keys){
+    const el=document.querySelector(`[data-sub="${k}"]`);
+    if(el)el.textContent=yen(core.filter(i=>i[fld]===k&&i.on).reduce((s,i)=>s+tot(i),0));
+  }
+  const ft=$("feesTot");if(ft)ft.textContent=yen(feesSum());
+  const all=items.reduce((s,i)=>s+tot(i),0);
+  $("chk").textContent=(estTotal!=null?`見積書の記載合計 ${yen(estTotal)} ／ 読み取った全項目の合計 ${yen(all)}（税の扱いなどで差が出ることがあります。大きく違う場合は、読み取り漏れがないか確認してください）`:"")+(chkNote?" "+chkNote:"");
+}
+function carry(){
+  const g=items.filter(i=>i.cat!=="fees"&&!i.on&&(i.lv==="must"||i.lv==="safe"||i.lv==="soon"));
+  const box=$("carry");
+  if(!g.length){box.classList.add("hide");return}
+  const sum=g.reduce((s,i)=>s+tot(i),0);
+  box.classList.remove("hide");
+  box.innerHTML=`<h3>外した項目について</h3>
+    <div class="mini" style="margin-bottom:4px">車検・安全・交換目安に関わる項目です。お店の説明を聞いて、必要になる時期をご確認ください（目安の合計 ${yen(sum)}）。</div>`+
+    g.map(i=>`<div class="c-it"><b${i.lv==="must"||i.lv==="safe"?` style="color:var(--req)"`:""}>${esc(i.name)}</b>　${hasPrice(i)?yen(tot(i)):""}<br>
+    ${i.lv==="must"?`<span style="color:var(--req)">車検に適合しない可能性がある項目です。</span><br>`:""}
+    ${i.lv==="safe"?`<span style="color:var(--req)">走行の安全に関わる項目です。</span><br>`:""}
+    次回車検までに、状態の確認をおすすめします。${i.skip&&i.memo?`<br><span class="mini">見送りのメモ：${esc(i.memo)}</span>`:""}</div>`).join("");
+}
+
+/* ---------- 「これで決定」：自分で直した見積もりと、見送りにした部品 ---------- */
+// 本来の金額（診断した直後の全項目の合計）と、削除した項目。削除した分も「安くなった金額」に入れるため
+let finalOpen=false,skipOpen=false,delOpen=false,origTotal=null,deleted=[];
+function renderFinal(){
+  const box=$("final");
+  if(!finalOpen){box.classList.add("hide");return}
+  const core=items.filter(i=>i.cat!=="fees"),on=core.filter(i=>i.on),off=core.filter(i=>!i.on);
+  const all=origTotal!=null?origTotal:items.reduce((s,i)=>s+tot(i),0),sum=on.reduce((s,i)=>s+tot(i),0)+feesSum(),diff=all-sum;
+  const rows=on.map(i=>`<div class="fr"><span>${esc(i.name)}${i.qty>1?" ×"+i.qty:""}</span><b>${hasPrice(i)?yen(tot(i)):"金額未入力"}</b></div>`).join("")
+    +(feeItems().length?`<div class="fr"><span>税金・諸費用・車検／点検の基本費用</span><b>${yen(feesSum())}</b></div>`:"");
+  const skipHtml=skipOpen?`<div class="skipbox">${off.length?off.map(i=>{
+      const care=i.lv==="must"||i.lv==="safe";
+      return `<div class="sk"><b>${esc(i.name)}</b>　${hasPrice(i)?yen(tot(i)):""}${i.skip?"":'<span class="mini">（チェックを外した項目）</span>'}${care?`<div class="mini" style="color:var(--req)">${i.lv==="must"?"車検に適合しない可能性がある項目です。":"走行の安全に関わる項目です。"}お店の説明を聞いて、時期を確認してください。</div>`:""}<div class="memo">${i.memo?esc(i.memo):'<span class="mini">メモなし</span>'}</div></div>`}).join("")
+      +`<div class="shot">📸 スクリーンショットを撮って、覚えておきましょう。</div>`
+    :'<div class="mini">見送りにした部品はありません。</div>'}</div>`:"";
+  const delHtml=delOpen?`<div class="skipbox">${deleted.length?deleted.map((i,n)=>`<div class="sk"><b>${esc(i.name)}</b>　${hasPrice(i)?yen(tot(i)):""}<div style="margin-top:6px"><button class="btn small" data-restore="${n}">元に戻す</button></div></div>`).join("")+`<div class="mini" style="margin-top:6px">削除した分は、「安くなった金額」に入っています。</div>`:'<div class="mini">削除した項目はありません。</div>'}</div>`:"";
+  box.innerHTML=`<h3>あなたの見積もり</h3>${rows||'<div class="mini">含める項目がありません。</div>'}
+    <div class="fsum"><span>合計</span><b>${yen(sum)}</b></div>
+    <div class="fmid"><span>本来の金額（読み取った見積書の合計）</span><b>${yen(all)}</b></div>
+    ${diff>0?`<div class="fsave">本来の金額より ${yen(diff)} 安くなりました</div>`:'<div class="fnote">本来の金額から変わっていません。</div>'}
+        <div class="fnote">見送りにした部品の費用は、なくなったわけではなく、あとで必要になることがあります。</div>
+    <button class="btn" id="skiplist" style="width:100%;margin-top:12px">今回見送りにした部品（${off.length}件）</button>${skipHtml}
+    <button class="btn" id="dellist" style="width:100%;margin-top:10px">削除した項目（${deleted.length}件）</button>${delHtml}`;
+  box.classList.remove("hide");
+}
+$("decide").addEventListener("click",()=>{finalOpen=true;renderFinal();$("final").scrollIntoView({behavior:"smooth",block:"start"})});
+$("final").addEventListener("click",e=>{
+  if(e.target.id==="skiplist"){skipOpen=!skipOpen;renderFinal()}
+  if(e.target.id==="dellist"){delOpen=!delOpen;renderFinal()}
+  if(e.target.dataset.restore!==undefined){const it=deleted.splice(Number(e.target.dataset.restore),1)[0];if(it){items.push(it);render()}}
+});
+
+/* ---------- 操作 ---------- */
+const byId=el=>{const w=el.closest(".item");return w?items.find(i=>i.id===Number(w.dataset.id)):undefined};
+$("list").addEventListener("change",e=>{
+  const a=e.target.dataset.a;if(!a)return;
+  const it=byId(e.target);if(!it)return;
+  if(a==="chk"){it.on=e.target.checked;if(it.on)it.skip=false;render()}
+  if(a==="cat"){it.cat=e.target.value;if(it.cat==="required")it.lv="must";render()}
+  if(a==="parts"||a==="labor"){render()}
+});
+$("list").addEventListener("input",e=>{
+  const a=e.target.dataset.a;if(!a)return;
+  if(a==="feeamt"){
+    const row=e.target.closest(".fl");
+    const f=items.find(i=>i.id===Number(row.dataset.fid));
+    if(f){f.parts=num(e.target.value);f.labor=null;totals();carry()}
+    return;
+  }
+  const it=byId(e.target);if(!it)return;
+  if(a==="parts"||a==="labor"){
+    it[a]=num(e.target.value);
+    const t=e.target.closest(".item").querySelector(".itot");if(t)t.textContent=totTxt(it);
+    totals();carry();
+  }
+  if(a==="memo"){it.memo=e.target.value;renderFinal()}
+});
+$("list").addEventListener("click",e=>{
+  if(e.target.dataset.a==="del"){const it=byId(e.target);if(it)deleted.push(it);items=items.filter(i=>i!==it);render();return}
+  if(e.target.dataset.a==="skip"){const it=byId(e.target);if(it){it.skip=!it.skip;it.on=!it.skip;it.open=true;render()}return}
+  if(e.target.closest("input,select,textarea,button,a,label,.more"))return;
+  const el=e.target.closest(".item");if(!el)return;
+  if(el.id==="feesrow"){feesOpen=!feesOpen;el.classList.toggle("open",feesOpen);return}
+  const it=items.find(i=>i.id===Number(el.dataset.id));if(!it)return;
+  it.open=!it.open;el.classList.toggle("open",it.open);
+});
+$("seg").addEventListener("click",e=>{
+  const v=e.target.dataset.v;if(!v)return;view=v;
+  [...$("seg").children].forEach(b=>b.classList.toggle("on",b.dataset.v===v));render();
+});
+$("bar").addEventListener("click",e=>{
+  const p=e.target.dataset.p;if(!p)return;
+  items.forEach(i=>{i.on=p==="all"?true:(i.lv==="must"||i.lv==="safe")});
+  render();
+});
+$("add").addEventListener("click",()=>{
+  const name=prompt("項目名を入力してください");if(!name)return;
+  items.push(normalize({name,category:"consumable",priority:4,level:"ask",confidence:"low",comment:"手で追加した項目です。メカニックの説明をメモ欄に残して、判断してください。"}));
+  show();
+});
+
+/* ---------- 架空サンプル ---------- */
+$("demo").addEventListener("click",()=>{
+  const d=[
+    {name:"フロントブレーキパッド 交換",qty:1,parts_price:12400,labor_price:6000,category:"required",level:"must",priority:1,comment:"パッドが限度に近いと、車検に適合せず、制動力にも影響します。お店は実際の状態を見て提案されています。状態の説明を聞くと、納得しやすくなります。",next_shaken:"今回交換すれば、次回車検までは問題ない見込みです。",ask:"パッドは、あとどのくらい使えそうですか？",reason:"法令に関わり、制動力に直結する保安部品です。",interval:"走行3〜6万kmが一般的（使い方で大きく変動）",usage_note:"街乗りで止まる回数が多い、坂道が多い使い方だと減りが早い傾向があります。高速中心だと長持ちする傾向があります。",status:"due",signs:"キーキー音、ブレーキの効きの甘さ",risk:"制動距離が伸び、ディスクも傷める",confidence:"medium"},
+    {name:"ドライブシャフトブーツ 交換（左）",qty:1,parts_price:4400,labor_price:17600,category:"required",level:"must",priority:1,comment:"ブーツが破れてグリスが漏れていると、車検に適合しません。放置すると高額な修理につながりやすい部分です。お店は実際の状態を見て提案されています。",next_shaken:"破れている場合、今回の車検に必要です。",ask:"どのような状態でしたか？ 教えていただけますか？",reason:"保安基準に関わる部位です。",interval:"",usage_note:"",status:"unknown",signs:"グリスの飛び散り、ブーツの亀裂",risk:"ジョイント破損で走行不能になる恐れ",confidence:"medium"},
+    {name:"ブレーキフルード 交換",qty:1,parts_price:1600,labor_price:5000,category:"periodic",level:"safe",priority:2,comment:"ブレーキの性能と安全に関わる液体です。時間とともに劣化するため、前回の交換がいつかを確認すると、提案の理由が分かりやすくなります。",next_shaken:"次回車検でも、交換目安に達する可能性が高いです。",ask:"前回の交換はいつですか？",reason:"ブレーキの安全性に関わります。",interval:"2年ごと または 車検ごと",usage_note:"走行距離が少なくても、時間とともに湿気を吸って劣化するため、距離より期間での交換が目安です。",status:"soon",signs:"ペダルのフワつき",risk:"高温時にブレーキが効きにくくなる",confidence:"high"},
+    {name:"バッテリー 交換",qty:1,parts_price:12000,labor_price:1500,category:"periodic",level:"soon",priority:3,comment:"お店は、点検でバッテリーの状態を測ったうえで提案されている場合が多いです。測定結果（電圧や劣化度）を聞くと、納得しやすくなります。",next_shaken:"使い始めて年数が経っている場合、次回車検までに交換目安に達する可能性があります。",ask:"点検での状態はいかがでしたか？",reason:"突然の始動不良につながります。",interval:"約2〜5年（使い方・環境で変動）",usage_note:"走行距離が少ない（年間5,000km以下が目安）、または短距離中心の使い方だと、充電が足りず弱りやすい傾向があります。",status:"unknown",signs:"エンジンのかかりが悪い、ライトが暗い",risk:"突然エンジンがかからなくなる",confidence:"medium"},
+    {name:"エンジンオイル 交換",qty:1,parts_price:4000,labor_price:1500,category:"consumable",level:"soon",priority:3,comment:"前回から半年〜1年、または5,000km以上走っているなら、交換目安に達しています。エンジンを守る大切な消耗品です。",next_shaken:"毎年の交換が必要です。",ask:"前回の交換はいつで、そのとき何kmでしたか？",reason:"エンジンの保護に欠かせない消耗品です。",interval:"5,000〜10,000kmまたは半年〜1年",usage_note:"短距離の繰り返しや渋滞が多い使い方は、オイルが傷みやすいため、早めの交換が目安です。",status:"due",signs:"オイル警告灯、エンジン音の増加",risk:"エンジン内部の摩耗・故障",confidence:"high"},
+    {name:"ワイパーゴム 交換",qty:2,parts_price:1800,labor_price:400,category:"consumable",level:"soon",priority:4,comment:"視界の安全に関わる消耗品です。拭き残しやビビり音があれば、交換目安です。",next_shaken:"1年ごとの交換が一般的です。",ask:"",reason:"雨天時の視界確保に関わります。",interval:"1年ごとが一般的",usage_note:"屋外駐車や日差しの強い環境では、ゴムが硬くなるのが早い傾向があります。",status:"unknown",signs:"ビビり音、拭き残し",risk:"雨天時の視界不良",confidence:"high"},
+    {name:"エアコンフィルター 交換",qty:1,parts_price:2200,labor_price:1100,category:"periodic",level:"soon",priority:4,comment:"車検の合否とは無関係ですが、快適性と空調効率のために、定期的な交換がおすすめです。",next_shaken:"",ask:"",reason:"定期交換部品です。",interval:"1年または1万kmごと",usage_note:"走行距離が少なくても、期間とともに汚れ・臭いが出やすくなります。",status:"unknown",signs:"風量の低下、臭い",risk:"エアコン効率の低下、臭い",confidence:"high"},
+    {name:"○○プロテクトパック",is_original:true,qty:1,parts_price:55000,labor_price:null,category:"care",level:"ask",priority:4,comment:"ディーラー独自のメニューです。見積書だけでは内容が分かりません。メカニックの説明をメモ欄に残して、納得してお選びください。",next_shaken:"",ask:"何を施工し、効果はどのくらい続きますか？ 車検や安全との関係はありますか？",reason:"独自メニューのため内容を判断できません。",interval:"",usage_note:"",status:"unknown",signs:"",risk:"",confidence:"low"},
+    {name:"室内消臭・除菌クリーニング",qty:1,parts_price:3000,labor_price:5800,category:"care",level:"opt",priority:5,comment:"快適性のための任意メニューです。内容と効果を確認して、お選びください。",next_shaken:"",ask:"",reason:"安全・車検には影響しないケア用品です。",interval:"",usage_note:"",status:"unknown",signs:"",risk:"",confidence:"high"},
+    {name:"車検基本料",qty:1,parts_price:null,labor_price:33000,category:"fees",level:"must",priority:1,comment:"車検の検査・書類作成にあたる基本料金です。",confidence:"high"},
+    {name:"点検・診断 技術料",qty:1,parts_price:null,labor_price:3300,category:"fees",level:"must",priority:1,comment:"車検・点検に付随する技術料です。",confidence:"medium"},
+    {name:"自動車重量税",qty:1,parts_price:24600,labor_price:null,category:"fees",level:"must",priority:1,comment:"法律で決まっている費用です。どのお店でも同額です。",confidence:"high"},
+    {name:"自賠責保険料（24か月）",qty:1,parts_price:17650,labor_price:null,category:"fees",level:"must",priority:1,comment:"加入が義務の保険料です。",confidence:"high"},
+    {name:"検査手数料（印紙代）",qty:1,parts_price:1800,labor_price:null,category:"fees",level:"must",priority:1,comment:"検査を受けるための法定手数料です。",confidence:"high"}
+  ];
+  // 品名ごとの説明文は、辞書（項目の文言一覧）から取る。直した文言がサンプルにも同じように出る
+  {const cx=carCtx();d.forEach(o=>{if(o.category==="fees"||o.is_original)return;const e=lookup(o.name);if(!e)return;
+    Object.assign(o,{comment:e.cm||"",next_shaken:e.nx||null,ask:null,reason:e.rs||"",interval:pickIv(e,cx),ivl:e.ivl||null,note:e.nt||null,usage_note:tune(e,cx)||null,signs:e.sg||null,risk:e.rk||null})})}
+  items=d.map(normalize);origTotal=items.reduce((s,i)=>s+tot(i),0);deleted=[];estTotal=null;chkNote="";
+  $("summary").textContent="（架空のサンプルです）お店の提案は、乗り方や車の状態を見たうえでのものです。まず、ブレーキパッドとドライブシャフトブーツは、車検に適合しない可能性があり、走行の安全にも関わるため、今回の対応をおすすめします。続いて、ブレーキフルードのように安全に直結するもの、バッテリーやオイルのように交換目安に応じて交換をおすすめするものがあります。独自メニューは、内容の説明を聞いてから判断してください。";
+  $("status").textContent="これは架空のサンプルです。実際の見積書は「撮影・選択」か文字の貼り付けから診断してください。";
+  show();
+});
+</script>
+</body>
+</html>

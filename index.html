@@ -39,6 +39,11 @@ textarea{min-height:64px;resize:vertical}
 .btn:disabled{opacity:.5}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
 .thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.confirm,.nextact{margin:12px 0 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.confirm .pv{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.confirm .pv img{max-width:100%;max-height:260px;width:auto;height:auto;object-fit:contain;border-radius:8px;border:1px solid var(--line)}
+.confirm .cq{font-size:14px;font-weight:700;text-align:center;margin:10px 0}
+.nextact .cq{font-size:13px;color:var(--sub);text-align:center;margin:0 0 8px}
 .status{font-size:13px;color:var(--sub);margin-top:10px;min-height:20px}
 .warn{background:var(--warn-bg);color:var(--warn-t);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
 .stance{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:13px}
@@ -260,6 +265,8 @@ html.locked #gate{display:flex;position:fixed;inset:0;z-index:9999;background:#0
 <label class="scan" for="file"><b>📷 見積書をスキャン</b><small>作業・部品・工賃が入るように撮影</small></label>
 <input type="file" id="file" accept="image/*" multiple class="hide">
 <div class="thumbs" id="thumbs" style="justify-content:center"></div>
+<div class="confirm hide" id="confirm"><div class="pv" id="pthumbs"></div><div class="cq">この画像を使いますか？</div><div class="row"><button class="btn primary" id="useImg" type="button">この画像を使う</button><button class="btn" id="retake" type="button">撮り直す</button></div></div>
+<div class="nextact hide" id="nextAct"><div class="cq">診断するか、続きのページを撮影するかを選べます</div><div class="row"><button class="btn primary" id="goDx" type="button">診断する</button><button class="btn" id="addPage" type="button">2枚目を撮影</button></div></div>
 <button class="start" id="go" disabled aria-label="診断する"><b>診断</b><small>START</small></button>
 
 <div class="entry-sub">
@@ -452,20 +459,41 @@ function eraseSpecks(o,W,H,min){
 }
 function refreshGo(){$("go").disabled=!(files.length||$("txt").value.trim())}
 $("txt").addEventListener("input",refreshGo);
+let pending=[],addMode=false;
+function renderThumbs(){$("thumbs").innerHTML="";files.forEach(b=>{const im=document.createElement("img");im.src=URL.createObjectURL(b);$("thumbs").appendChild(im)})}
+function updateNext(){
+  const n=files.length,confirming=!$("confirm").classList.contains("hide");
+  $("nextAct").classList.toggle("hide",!n||confirming);
+  $("addPage").textContent=n>=4?"4枚まで撮影済み":(n+1)+"枚目を撮影";
+  $("addPage").disabled=n>=4;
+}
+// 「見積書をスキャン」を押したら、最初からやり直し（追加ではない）
+document.querySelector("label.scan").addEventListener("click",()=>{addMode=false});
 $("file").addEventListener("change",async e=>{
-  const list=[...e.target.files].slice(0,4);
-  if(!list.length)return;
+  const room=addMode?4-files.length:4;
+  const list=[...e.target.files].slice(0,Math.max(room,0));
+  e.target.value="";
+  if(!list.length){addMode=false;updateNext();return}
   $("status").textContent="画像を準備中…";
   try{
-    files=[];$("thumbs").innerHTML="";
+    pending=[];$("pthumbs").innerHTML="";
     for(const f of list){
-      const b=await shrink(f);files.push(b);
-      const im=document.createElement("img");im.src=URL.createObjectURL(b);$("thumbs").appendChild(im);
+      const b=await shrink(f);pending.push(b);
+      const im=document.createElement("img");im.src=URL.createObjectURL(b);$("pthumbs").appendChild(im);
     }
-    refreshGo();
-    $("status").textContent=files.length+"枚を選択しました。複数ページはまとめて選べます（最大4枚）。";
+    $("confirm").classList.remove("hide");updateNext();
+    $("status").textContent="撮影した画像を確認してください。読み取りたい文字が、はっきり写っていれば「この画像を使う」を押します。";
   }catch(err){$("status").textContent="画像を読み込めませんでした。別の写真でお試しください。"}
 });
+$("useImg").addEventListener("click",()=>{
+  if(!addMode)files=[];
+  files.push(...pending);pending=[];addMode=false;
+  renderThumbs();$("confirm").classList.add("hide");updateNext();refreshGo();
+  $("status").textContent=files.length+"枚の画像を使います。「診断する」を押すか、続きのページを撮影してください（最大4枚）。";
+});
+$("retake").addEventListener("click",()=>{pending=[];$("confirm").classList.add("hide");updateNext();$("file").click()});
+$("addPage").addEventListener("click",()=>{addMode=true;$("file").click()});
+$("goDx").addEventListener("click",()=>$("go").click());
 
 /* ---------- 解析 ---------- */
 function setBusy(b){$("go").disabled=b;$("stop").classList.toggle("hide",!b);if(!b)refreshGo()}

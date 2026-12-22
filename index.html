@@ -39,6 +39,8 @@ textarea{min-height:64px;resize:vertical}
 .btn:disabled{opacity:.5}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
 .thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.th{position:relative;display:inline-block}
+.th .x{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:2px solid var(--bg);background:#e8323c;color:#fff;font-size:15px;font-weight:700;line-height:1;padding:0;cursor:pointer}
 .confirm,.nextact{margin:12px 0 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .confirm .pv{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .confirm .pv img{max-width:100%;max-height:260px;width:auto;height:auto;object-fit:contain;border-radius:8px;border:1px solid var(--line)}
@@ -278,6 +280,7 @@ html.locked #gate{display:flex;position:fixed;inset:0;z-index:9999;background:#0
     <button class="btn small hide" id="stop">中止</button>
     <button class="btn small" id="demo">架空のサンプルで試す</button>
   </div>
+  <div class="row" style="margin-top:8px"><button class="btn small" id="resetAll" type="button">最初の状態に戻す（入力をすべて消す）</button></div>
 </div>
 
 <div id="result" class="hide">
@@ -460,7 +463,24 @@ function eraseSpecks(o,W,H,min){
 function refreshGo(){$("go").disabled=!(files.length||$("txt").value.trim())}
 $("txt").addEventListener("input",refreshGo);
 let pending=[],addMode=false;
-function renderThumbs(){$("thumbs").innerHTML="";files.forEach(b=>{const im=document.createElement("img");im.src=URL.createObjectURL(b);$("thumbs").appendChild(im)})}
+function renderThumbs(){
+  $("thumbs").innerHTML="";
+  files.forEach((b,i)=>{
+    const wrap=document.createElement("span");wrap.className="th";
+    const im=document.createElement("img");im.src=URL.createObjectURL(b);
+    const x=document.createElement("button");x.type="button";x.className="x";x.textContent="×";x.setAttribute("aria-label",(i+1)+"枚目の画像を取り消す");
+    x.addEventListener("click",()=>removeFile(i));
+    wrap.appendChild(im);wrap.appendChild(x);$("thumbs").appendChild(wrap);
+  });
+}
+// 選んだ画像を1枚ずつ取り消す（取り消したら、前の読み取り結果も消す）
+function removeFile(i){
+  files.splice(i,1);
+  ocrDone=false;if(fromOcr){$("txt").value="";fromOcr=false}
+  $("result").classList.add("hide");$("bar").classList.add("hide");
+  renderThumbs();updateNext();refreshGo();
+  $("status").textContent=files.length?(i+1)+"枚目の画像を取り消しました。残りは"+files.length+"枚です。":"画像をすべて取り消しました。もう一度「見積書をスキャン」から選べます。";
+}
 function updateNext(){
   const n=files.length,confirming=!$("confirm").classList.contains("hide");
   $("nextAct").classList.toggle("hide",!n||confirming);
@@ -494,6 +514,12 @@ $("useImg").addEventListener("click",()=>{
 $("retake").addEventListener("click",()=>{pending=[];$("confirm").classList.add("hide");updateNext();$("file").click()});
 $("addPage").addEventListener("click",()=>{addMode=true;$("file").click()});
 $("goDx").addEventListener("click",()=>$("go").click());
+// 入力・画像・診断結果をすべて消して、アプリの最初の状態に戻す（合言葉は、そのまま）
+$("resetAll").addEventListener("click",()=>{
+  if(!window.confirm("入力した内容（年月・走行距離・撮影した画像・診断結果）をすべて消して、最初の状態に戻します。よろしいですか？"))return;
+  ["reg","km","txt"].forEach(id=>{$(id).value=""});
+  location.replace(location.pathname+location.search);
+});
 
 /* ---------- 解析 ---------- */
 function setBusy(b){$("go").disabled=b;$("stop").classList.toggle("hide",!b);if(!b)refreshGo()}

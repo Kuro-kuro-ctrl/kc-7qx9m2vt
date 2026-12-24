@@ -291,7 +291,7 @@ html.locked #gate{display:flex;position:fixed;inset:0;z-index:9999;background:#0
   </div>
   <div class="warn" style="margin-bottom:8px">参考意見です。<b>金額は紙の見積書と見比べてください。</b>最終的な判断は、実車を見ているお店の説明が優先です。</div>
   <details style="margin:0 0 12px"><summary style="font-size:13px;color:var(--accent);cursor:pointer">このアプリの考え方・ご注意</summary>
-  <div class="stance" style="margin-top:8px"><b>このアプリの考え方</b>AIは使わず、あらかじめ用意した一般的な目安の一覧で整理します（一覧にない項目は「内容を確認」になります）。お店の提案は、お客様の乗り方・車の状態・安全を考えて出されています。メカニックは実際の車を見ているため、<b style="display:inline">最終的な判断は、お店の説明が優先</b>です。このアプリは、その提案を否定するものではなく、一般的な交換目安を知ったうえで「なぜこの時期なのか」を気軽に質問し、納得して決めるための補助です。目安は車種や使い方で変わるため、あくまで一般的な範囲です。</div>
+  <div class="stance" style="margin-top:8px"><b>このアプリの考え方</b>あらかじめ用意した一般的な目安の一覧で整理します（一覧にない項目は「内容を確認」になります）。お店の提案は、お客様の乗り方・車の状態・安全を考えて出されています。メカニックは実際の車を見ているため、<b style="display:inline">最終的な判断は、お店の説明が優先</b>です。このアプリは、その提案を否定するものではなく、一般的な交換目安を知ったうえで「なぜこの時期なのか」を気軽に質問し、納得して決めるための補助です。目安は車種や使い方で変わるため、あくまで一般的な範囲です。</div>
   <div class="warn">⚠️ 「車検に必須」「安全に直結」の判定は、見積書の内容と、一般的な目安の一覧にもとづく<b>推定</b>です。法令（道路運送車両の保安基準）への適合を確定するものではありません。<b>ブレーキ・タイヤなど安全に関わる項目は、メカニックから状態の説明を聞いて</b>、納得したうえで判断してください。交換目安の数値は、整備手帳やメーカー公式でも確認を。</div>
   </details>
   <div class="seg" id="seg">
@@ -651,7 +651,7 @@ function headerInfo(line){
 
 /* ===== 辞書補正：文字の読み違いを、アプリが知っている言葉に近づける ===== */
 const ZH2JA={"额":"額","费":"費","别":"別","报":"報","车":"車","检":"検","查":"査","积":"積","务":"務","术":"術","內":"内","备":"備","记":"記","连":"連","络":"絡","险":"険","换":"換","级":"級","调":"調","纪":"紀","换":"換","绩":"績","续":"続","统":"統","继":"継","业":"業","应":"応","质":"質","确":"確","认":"認","项":"項","题":"題","时":"時","间":"間","点":"点","预":"予","负":"負","买":"買","价":"価","钱":"銭","钟":"鐘","拥":"擁","压":"圧","气":"気","电":"電","击":"撃","门":"門","开":"開","关":"関","闭":"閉","远":"遠","边":"辺","达":"達","运":"運","进":"進","选":"選","过":"過","还":"還","这":"這","钮":"鈕","滤":"濾","滑":"滑","润":"潤","润":"潤","润":"潤","轮":"輪","转":"転","软":"軟","轴":"軸","辆":"両","较":"較","载":"載","输":"輸","墊":"垫"};
-const SNAP_TERMS=["ブレーキフルード","ブレーキクリーニング","ブレーキパッド","タイヤローテーション","ワイパーラバー","フロントワイパー","リヤワイパー","ワイパーゴム","フューズ","ヒューズ","発炎筒","エンジンオイル","オイルフィルター","オイルフィルタ","オイルエレメント","エアクリーナエレメント","エアクリーナ","エアコンフィルター","クリーンエアフィルター","スパークプラグ","冷却液","冷却水","バッテリー","ヘッドランプ","焦点点検","定期点検","継続検査","車検事務取扱費用","重量税","自賠責保険料","印紙代等","整備代金","手数料","クイックエバポレータークリーナー","室内掃除機清掃","ドレンプラグ","ガスケット","ドライブシャフトブーツ","ミッションオイル","取替","交換","点検・調整","見積金額","整備代金・手数料","法定費用","追加整備の内容","前受金","合計","小計"];
+const SNAP_TERMS=["ブレーキフルード","ブレーキクリーニング","ブレーキパッド","タイヤローテーション","ワイパーラバー","フロントワイパー","リヤワイパー","ワイパーゴム","フュージィ","フューズ","ヒューズ","発炎筒","エンジンオイル","オイルフィルター","オイルフィルタ","オイルエレメント","エアクリーナエレメント","エアクリーナ","エアコンフィルター","クリーンエアフィルター","スパークプラグ","冷却液","冷却水","バッテリー","ヘッドランプ","焦点点検","定期点検","継続検査","車検事務取扱費用","重量税","自賠責保険料","印紙代等","整備代金","手数料","クイックエバポレータークリーナー","室内掃除機清掃","ドレンプラグ","ガスケット","ドライブシャフトブーツ","ミッションオイル","取替","交換","点検・調整","見積金額","整備代金・手数料","法定費用","追加整備の内容","前受金","合計","小計"];
 const FOLD_FROM="ァィゥェォッャュョヮ",FOLD_TO="アイウエオツヤユヨワ";
 function foldKana(s){
   s=String(s).normalize("NFD").replace(/[\u3099\u309A]/g,"").normalize("NFC");
@@ -694,16 +694,58 @@ function snapLine(line){
   for(const k of pick){if(k.noop)continue;s=s.slice(0,idx[k.i])+k.term+s.slice(idx[k.i+k.len-1]+1)}
   return s;
 }
+const MENU_NAMES=["24か月定期点検","12か月定期点検","継続検査","車検事務取扱費用","車検事務取扱費用（継続）","ブレーキフルード取替500mL","ブレーキクリーニング","タイヤローテーション","ヘッドランプ焦点点検・調整","フロントワイパーラバーR&L取替","リヤワイパーラバー取替","エアロワイパーラバー","DJグラファイトワイパーラバー","フュージィ(発炎筒)取替","クイックエバポレータークリーナー施工","DJクイックエバポレータークリーナー6","クリーンエアフィルターDCP3003(プレミアム)","クリーンエアフィルターDCP1009(プレミアム)","クリーンエアフィルタ取替","冷却液取替","エアクリーナエレメント1個取替","エンジンオイル取替","ショウネンピオイルSP0W-20バルク","オイルパンドレンプラグガスケット","オイルフィルタ取替","オイルフィルタエレメントキット取替","室内掃除機清掃","スパークプラグ4本取替","バッテリ取替","QMIプラスアップグレード費用","クリーンエアフィルタアップグレード費用","エンジンケアECOセット","QMI SX5000エンジントリートメント235ML","SX6000フューエルトリートメントHV","LLCキョウカザイL","撥水洗車機洗車Mパック"];
+const MENU_KEY=MENU_NAMES.map(n=>foldKana(n.replace(/[\s・·\-()（）]/g,"")));
+function lcsLen(a,b){
+  const m=a.length,n=b.length;let prev=new Array(n+1).fill(0);
+  for(let i=1;i<=m;i++){const cur=[0];for(let j=1;j<=n;j++)cur[j]=a[i-1]===b[j-1]?prev[j-1]+1:Math.max(prev[j],cur[j-1]);prev=cur}
+  return prev[n];
+}
+function snapMenu(name){
+  const q=foldKana(String(name).replace(/[\s・·\-()（）]/g,""));
+  if(q.length<3)return name;
+  let b=-1,bs=0,second=0;
+  for(let i=0;i<MENU_KEY.length;i++){
+    const t=MENU_KEY[i],L=Math.max(q.length,t.length);
+    let sc=0;
+    if(Math.min(q.length,t.length)/L>=0.6)sc=1-wdist(q,t)/L;
+    if(q.length>=5){ // 読み落としが多い名前：文字の並びが、一覧の名前の中にほぼ全部入っているか
+      const l=lcsLen(q,t);
+      if(l/q.length>=0.85)sc=Math.max(sc,(l/q.length)*Math.min(1,q.length/(0.55*t.length))-0.02);
+    }
+    if(sc>bs){second=bs;bs=sc;b=i}else if(sc>second)second=sc;
+  }
+  return(b>=0&&bs>=0.55&&bs-second>=0.08)?MENU_NAMES[b]:name;
+}
 function parseEstimate(text){
-  const lines=String(text||"").split(/\r?\n/).map(cleanLine).map(snapLine).filter(Boolean);
+  const lines=String(text||"").split(/\r?\n/).map(l=>{
+    const m=l.match(/^(.*?)\s*［([^］]*)］\s*$/);
+    if(!m)return snapLine(cleanLine(l.replace(/[<＜〈][^>＞〉]*[>＞〉]/g,"").replace(/^\s*内訳\s*(?=[重自印])/,"")));
+    const kv=m[2],g=k=>{const a=kv.match(new RegExp(k+"\\s*(-?[\\d,]+)"));return a?toNum(a[1]):null};
+    if(/^合計/.test(kv))return {st:"all",parts:g("部品"),labor:g("技術料"),total:g("計"),raw:l};
+    if(/^小計/.test(kv))return {st:"sub",total:g("計"),raw:l};
+    const nm0=cleanLine(m[1].replace(/^[*＊\s]+|[*＊\s]+$/g,"")),nm1=snapMenu(nm0),nm=MENU_NAMES.includes(nm1)?nm1:snapMenu(snapLine(nm0));
+    return {st:"row",name:nm||"（名前を読み取れませんでした）",qty:g("個数"),parts:g("部品"),labor:g("技術料"),warn:/要確認/.test(kv),raw:l};
+  }).filter(Boolean);
+  const sl=lines.filter(l=>typeof l==="string");
   // 「部品」の区分欄や小数の数量（1.00 など）が何行もあれば、「作業行＋その下の部品行」の書式とみなす
   let dec=0,pt=0;
-  for(const l of lines){const p=splitRow(l);if(p.partTok)pt++;if(p.nt.length>=2&&/^\d{1,2}\.\d{1,2}$/.test(p.nt[0]))dec++}
-  let tri=0;for(const l of lines){const p=splitRow(l);if(p.nums.length===3&&isQty(p.nt[0])&&p.nums[0]<10&&Math.abs(p.nums[0]*p.nums[1]-p.nums[2])>Math.max(2,p.nums[2]*0.02))tri++}
+  for(const l of sl){const p=splitRow(l);if(p.partTok)pt++;if(p.nt.length>=2&&/^\d{1,2}\.\d{1,2}$/.test(p.nt[0]))dec++}
+  let tri=0;for(const l of sl){const p=splitRow(l);if(p.nums.length===3&&isQty(p.nt[0])&&p.nums[0]<10&&Math.abs(p.nums[0]*p.nums[1]-p.nums[2])>Math.max(2,p.nums[2]*0.02))tri++}
   const blockDoc=pt>=2||dec>=2||tri>=3;
-  const rows=[];let total=null,laborTot=null,partsTot=null,pending="",mode=null,cols=null,colHdr=false,blk=0,cur=null,partsFirst=tri>=3?true:null;
+  let curE=null;const rows=[];let total=null,laborTot=null,partsTot=null,pending="",mode=null,cols=null,colHdr=false,blk=0,cur=null,partsFirst=tri>=3?true:null;
   const push=o=>rows.push(o);
   for(const line of lines){
+    if(typeof line==="object"){ // 表から組み立てた行（名前＋個数・部品・技術料）
+      pending="";
+      if(line.st==="sub"){cur=null;continue}
+      if(line.st==="all"){if(line.parts!=null)partsTot=line.parts;if(line.labor!=null)laborTot=line.labor;if(line.total!=null&&(total==null||line.total>total))total=line.total;cur=null;continue}
+      const q=line.qty||1;
+      if(line.parts!=null&&line.labor!=null){cur=++blk;push({name:line.name,qty:q,parts:line.parts,labor:line.labor,blk:cur,head:true,warn:line.warn,raw:line.raw});curE=lookup(line.name)}
+      else if(line.parts!=null){const pe=lookup(line.name);if(cur!=null&&(line.parts===0||!(pe&&curE&&pe!==curE)))push({name:line.name,qty:q,parts:line.parts,labor:null,blk:cur,warn:line.warn,raw:line.raw});else push({name:line.name,qty:q,amount:line.parts,kind:"parts",warn:line.warn,raw:line.raw})}
+      else if(line.labor!=null){cur=++blk;push({name:line.name,qty:1,parts:null,labor:line.labor,blk:cur,head:true,warn:line.warn,raw:line.raw});curE=lookup(line.name)}
+      continue;
+    }
     // 列の見出し行（例：「個数 部品・油脂 技術料 計」）：部品と技術料のどちらが左かを覚える
     if(!/\d/.test(line)&&line.includes("部品")&&line.includes("技術")){partsFirst=line.indexOf("部品")<line.indexOf("技術");continue}
     if(!/\d/.test(line)&&line.length<40&&HDR_ONLY.test(line.replace(/[\s・,，/（）()]/g,""))){
@@ -796,6 +838,7 @@ function lookup(name){
   return DICT.find(e=>e.re.test(n))||DICT.find(e=>e.re.test(f))||null;
 }
 function feeName(n){
+  if(/事務.{0,3}[取报报扱].{0,3}費|事務.{0,3}費用/.test(n))return /継/.test(n)?"車検事務取扱費用（継続）":"車検事務取扱費用";
   if(/[重直]量[税科]|量税/.test(n))return "自動車重量税";
   if(/自.{1,2}責|賠.{0,2}保険/.test(n))return "自賠責保険料";
   if(/印紙|紙代|代.?[等和]$/.test(n))return "検査手数料（印紙代）";
@@ -862,7 +905,7 @@ function analyze(text,ctx){
       if(r.head)g.name=r.name;else{g.pn.push(r.name);if(!g.name)g.name=r.name}
       if(r.labor!=null)g.labor=(g.labor||0)+r.labor;
       if(r.parts!=null){g.parts=(g.parts||0)+r.parts;g.np++;g.qty=r.qty}
-      g.raw.push(r.raw);return;
+      g.raw.push(r.raw);if(r.warn)g.warn=true;return;
     }
     const e=lookup(r.name),base=normBase(r.name);
     let slot=r.kind;
@@ -902,6 +945,7 @@ function analyze(text,ctx){
       next_shaken:e.nx||null,ask:e.ask||null,reason:e.rs||"",interval:pickIv(e,ctx),ivl:e.ivl||null,note:e.nt||null,usage_note:tune(e,ctx)||null,
       status:"unknown",signs:e.sg||null,risk:e.rk||null,confidence:"medium"};
   });
+  items.forEach((it,i)=>{it.warn=!!(groups[i]&&groups[i].warn)});
   // 検算：見積書に印字された「技術料計」「部品代計」と、読み取った金額の合計を照らし合わせる
   const core=items.filter(i=>i.category!=="fees"),sum=k=>core.reduce((s,i)=>s+(i[k]||0),0);
   const fmt=n=>"¥"+Math.round(n).toLocaleString("ja-JP");
@@ -1027,7 +1071,7 @@ PPOCR.detect=async function(src,limit){
   }
   return boxes;
 };
-PPOCR.recognize=async function(src,b){
+PPOCR.recognize=async function(src,b,digits){
   const w=Math.max(4,Math.round(b.x1-b.x0)),h=Math.max(4,Math.round(b.y1-b.y0));
   const tw=Math.min(3200,Math.max(16,Math.ceil(48*w/h)));
   const c=ppCanvas(tw,48),x=c.getContext("2d",{willReadFrequently:true});x.imageSmoothingQuality="high";
@@ -1038,13 +1082,396 @@ PPOCR.recognize=async function(src,b){
   const out=await PPOCR.rec.run({[PPOCR.rec.inputNames[0]]:new ort.Tensor("float32",t,[1,3,48,tw])});
   const o=out[PPOCR.rec.outputNames[0]],T=o.dims[1],C=o.dims[2],D=o.data,dict=PPOCR.dict;
   let s="",last=-1,sc=0,n=0;
+  if(digits&&!PPOCR.allow){PPOCR.allow=[];dict.forEach((ch,ix)=>{if(ix&&/^[0-9,.、，]$/.test(ch))PPOCR.allow.push(ix)})}
   for(let i=0;i<T;i++){
     let bi=0,bv=-1;for(let j=0;j<C;j++){const v=D[i*C+j];if(v>bv){bv=v;bi=j}}
+    if(digits&&bi!==0&&!PPOCR.allow.includes(bi)){ // 数字専用：数字・カンマ以外が一番になったら、数字の中の一番を選ぶ（自信が低ければ空白）
+      let aj=0,av=-1;for(const j of PPOCR.allow){const v=D[i*C+j];if(v>av){av=v;aj=j}}
+      if(av>0.15){bi=aj;bv=av}else{bi=0}
+    }
     if(bi!==0&&bi!==last){s+=dict[bi]||"";sc+=bv;n++}
     last=bi;
   }
   return {text:s,score:n?sc/n:0};
 };
+/* TBL-BEGIN：表の組み立て・読み直し・検算 */
+/* 表の再構成：文字の箱（座標つき）から、行ごとの 名前／個数／部品／技術料／計 を作る */
+(function(root){
+const WORK_RE=/取替|交換|施工|点検|調整|清掃|検査|洗車|ローテーション|クリーニング|セット|費用|整備|脱着|取付|診断|測定|補充|洗浄/;
+function normNum(t){
+  let s=String(t).replace(/[\s　]/g,"").replace(/[、，.．:;·・]/g,",").replace(/[¥￥円]/g,"");
+  s=s.replace(/^[^\d-]+|[^\d]+$/g,"");
+  if(!/^-?\d[\d,]*$/.test(s))return null;
+  if(/^0\d$/.test(s))return {v:0,raw:"0"};                 // 「0」＋在庫印(Z) の読み違い
+  const d=s.replace(/,/g,"");
+  if(d.length>8)return null;
+  return {v:Number(d),raw:s};
+}
+function labelType(name){
+  if(/小.?計|合.?計|^計$/.test(name))return "sum";
+  if(WORK_RE.test(name))return "work";
+  if(/^[*＊・●]/.test(name)&&name.length<30)return "head";
+  return "part";
+}
+function median(a){a=a.slice().sort((x,y)=>x-y);return a.length?a[a.length>>1]:0}
+function tableParse(items,W,H){
+  const cy=i=>(i.y0+i.y1)/2,cx=i=>(i.x0+i.x1)/2;
+  const dbg={};
+  // 1) 見出し行（部品・油脂／技術料／個数）の位置
+  const hdr=items.filter(i=>/油脂|技.{0,2}料|個.?数|部品[·・]/.test(i.t)&&cy(i)>0.15*H);
+  let top=0;
+  if(hdr.length)top=Math.max(...hdr.map(i=>i.y1));
+  else{const g=items.find(i=>/ご用命|作業内容/.test(i.t));top=g?g.y1:0.25*H}
+  dbg.top=top;
+  const body=items.filter(i=>i.y0>=top-2);
+  // 2) 数字の箱と、名前の箱に分ける
+  const nums=[],labs=[];
+  for(const i of body){
+    const n=normNum(i.t);
+    if(n&&!/[ぁ-んァ-ヶ一-龥A-Za-z]/.test(i.t))nums.push({...i,n});
+    else if(/[ぁ-んァ-ヶ一-龥A-Za-z]/.test(i.t)||/^[*＊]+$/.test(i.t))labs.push(i);
+  }
+  // 3) 列：数字の右端（x1）をまとめる
+  const big=nums.filter(i=>i.n.v>=10||/,/.test(i.n.raw)||i.n.v===0);
+  const xs=big.map(i=>i.x1).sort((a,b)=>a-b);
+  const cl=[];
+  for(const x of xs){const c=cl[cl.length-1];if(c&&x-c.max<0.03*W){c.max=x;c.n++;c.sum+=x}else cl.push({min:x,max:x,n:1,sum:x})}
+  let cols=cl.filter(c=>c.n>=2).map(c=>({x:c.sum/c.n,n:c.n}));
+  {const last=cols.length?cols[cols.length-1].x:0;for(const c of cl)if(c.n<2&&c.sum/c.n>last+0.06*W)cols.push({x:c.sum/c.n,n:c.n})}
+  // 右端の「計」は、見出しの「計」の位置や、右端クラスタで判断：左から 部品・技術料・計
+  cols.sort((a,b)=>a.x-b.x);
+  const names=["parts","labor","total"];
+  // 見出しで列の名前を決める
+  const hp=hdr.find(i=>/油脂|部品/.test(i.t)),hl=hdr.find(i=>/技/.test(i.t));
+  let colName=cols.map((c,i)=>names[i]);
+  if(cols.length>=2&&hp){
+    // 部品の列＝見出しに一番近い
+    const pi=cols.reduce((b,c,i)=>Math.abs(c.x-cx(hp))<Math.abs(cols[b].x-cx(hp))?i:b,0);
+    colName=cols.map((c,i)=>i<pi?"?":names[i-pi]||"?");
+  }
+  dbg.cols=cols.map((c,i)=>colName[i]+"@"+Math.round(c.x)+"("+c.n+")");
+  const colOf=i=>{ // 数字の箱が、どの列か
+    let b=-1,bd=1e9;cols.forEach((c,k)=>{const d=Math.abs(c.x-i.x1);if(d<bd){bd=d;b=k}});
+    if(b<0||bd>0.05*W)return null;return colName[b];
+  };
+  const partsX=(cols[colName.indexOf("parts")]||{x:0.65*W}).x;
+  const qtyLeft=partsX-0.1*W; // これより左が「名前」の領域
+  // 4) 数量の箱（小さい数字）
+  const qtys=nums.filter(i=>i.n.v<10&&i.x1<partsX-0.03*W&&i.x0>qtyLeft-0.1*W);
+  const cells=nums.filter(i=>colOf(i)&&(i.n.v>=10||i.n.v===0||/,/.test(i.n.raw)||colOf(i)!=null)&&i.x0>qtyLeft);
+  // 5) 名前の行：同じ高さの箱をつなぐ
+  const L=labs.filter(i=>cx(i)<qtyLeft+0.02*W&&!/^[*＊]+$/.test(i.t)).sort((a,b)=>cy(a)-cy(b));
+  const lines=[];
+  const ast=labs.filter(i=>/^[*＊]+$/.test(i.t));
+  for(const i of L){
+    const h=i.y1-i.y0;
+    let ln=lines.find(l=>Math.abs(l.cy-cy(i))<Math.min(l.h,h)*0.45);
+    if(!ln){ln={cy:cy(i),h,its:[]};lines.push(ln)}
+    ln.its.push(i);ln.cy=ln.its.reduce((s,k)=>s+cy(k),0)/ln.its.length;ln.h=Math.max(ln.h,h);
+  }
+  lines.sort((a,b)=>a.cy-b.cy);
+  lines.forEach(l=>{l.its.sort((a,b)=>a.x0-b.x0);l.name=l.its.map(i=>i.t).join("");l.type=labelType(l.name);l.x=l.its[0].x0});
+  const P=median(lines.slice(1).map((l,k)=>l.cy-lines[k].cy).filter(d=>d>8&&d<60))||22;
+  dbg.pitch=P;
+  // 6) 数字の行：高さが近い数字の箱を1つにまとめる
+  const all=cells.concat(qtys).sort((a,b)=>cy(a)-cy(b));
+  const nrows=[];
+  for(const c of all){
+    const r=nrows[nrows.length-1];
+    if(r&&cy(c)-r.cy<0.45*P){r.cells.push(c);r.cy=r.cells.reduce((s,k)=>s+cy(k),0)/r.cells.length}
+    else nrows.push({cy:cy(c),cells:[c]});
+  }
+  nrows.forEach(r=>{
+    r.v={};
+    for(const c of r.cells){
+      const col=(qtys.includes(c)&&!cells.includes(c))?"qty":colOf(c);
+      if(col&&!(col in r.v))r.v[col]=c.n.v;
+    }
+    r.hasP=r.v.parts!=null;r.hasL=r.v.labor!=null;r.hasT=r.v.total!=null;r.hasQ=r.v.qty!=null;
+    r.type=r.hasT&&!r.hasP&&!r.hasL?"sum":(r.hasT&&r.hasP&&r.hasL)?"sum":(r.hasP&&!r.hasL)?"partOnly":(r.hasL&&!r.hasP)?"laborOnly":"both";
+    if(r.type==="partOnly"&&r.hasQ===false){}
+  });
+  // 7) 名前の行と数字の行を、順番を守って対応づける（DP）
+  const m=lines.length,k=nrows.length,INF=1e9;
+  const typeCost=(lt,rt)=>{
+    if(lt==="sum")return rt==="sum"?0:6;
+    if(rt==="sum")return 6;
+    if(lt==="head")return 4;
+    if(lt==="work")return rt==="partOnly"?3.5:0;
+    if(lt==="part")return rt==="partOnly"?0:rt==="both"?1.5:3.5;
+    return 0;
+  };
+  const skipLab=l=>l.type==="sum"?0.8:l.type==="part"?1.2:0.15;
+  const skipRow=3;
+  // 状態：(i=名前をi個、j=数字の行をj個 見終わった, 最後の組の ずれ d)
+  // 簡単のため、ずれは「直前の組」だけを見る（i,jごとに最良を持つ）
+  const best=Array.from({length:m+1},()=>Array(k+1).fill(null));
+  best[0][0]={c:0,d:null,back:null};
+  for(let i=0;i<=m;i++)for(let j=0;j<=k;j++){
+    const cur=best[i][j];if(!cur)continue;
+    const relax=(ni,nj,add,d,pair)=>{
+      const c=cur.c+add;
+      if(!best[ni][nj]||c<best[ni][nj].c)best[ni][nj]={c,d:d!=null?d:cur.d,back:[i,j],pair};
+    };
+    if(i<m)relax(i+1,j,skipLab(lines[i]),null,null);
+    if(j<k)relax(i,j+1,skipRow,null,null);
+    if(i<m&&j<k){
+      const d=nrows[j].cy-lines[i].cy;
+      let g=0;
+      if(cur.d==null)g=Math.pow(Math.abs(d)/P,2)*0.8;
+      else g=Math.pow(Math.abs(d)/P,2)*0.1+Math.max(0,Math.abs(d-cur.d)-0.2*P)/P*5;
+      relax(i+1,j+1,g+0.35*typeCost(lines[i].type,nrows[j].type),d,[i,j]);
+    }
+  }
+  const pairs=new Map();
+  let i=m,j=k;
+  while(i>0||j>0){const b=best[i][j];if(!b)break;if(b.pair)pairs.set(b.pair[0],b.pair[1]);[i,j]=b.back}
+  dbg.cost=best[m][k]&&best[m][k].c;
+  const rows=lines.map((l,idx)=>{
+    const r=pairs.has(idx)?nrows[pairs.get(idx)]:null;
+    return {name:l.name,type:l.type,y:l.cy,qty:r?r.v.qty??null:null,parts:r?r.v.parts??null:null,labor:r?r.v.labor??null:null,total:r?r.v.total??null:null,rowY:r?r.cy:null};
+  });
+  const okTable=hdr.length>0&&colName.includes("parts")&&colName.includes("labor")&&nrows.length>=4&&lines.length>=4;
+  return {ok:okTable,rows,dbg,nrows:nrows.map(r=>({cy:Math.round(r.cy),v:r.v,type:r.type})),ctx:{lines,nrows,pairs,cols,colName,P,qtyLeft,W,H,partsX}};
+}
+root.tableParse=tableParse;root.normNum=normNum;
+})(typeof window!=="undefined"?window:module.exports);
+
+/* 読み直し：数字の取りこぼし・読み違い・名前の読めない行を、拡大して専用の読み方で直す */
+(function(root){
+const nn=root.normNum||(typeof module!=="undefined"?require("./tbl.js").normNum:null);
+async function refine(res,src,PPOCR,log){
+  const {nrows,cols,colName,P,qtyLeft,W,H}=res.ctx;
+  let lines=res.ctx.lines.slice();let pairsIn=res.ctx.pairs;
+  const colX=n=>{const k=colName.indexOf(n);return k>=0?cols[k].x:null};
+  const partsX=colX("parts")||0.65*W;
+  const isQty=c=>c.n.v<10&&!/,/.test(c.n.raw)&&c.x1<partsX-0.03*W;
+  // ⓪ 名前の行が1行分以上あいている所に、見えない行（仮の行）を入れる
+  const real=lines.map((l,i)=>({l,i}));
+  const all=[];
+  for(let k=0;k<real.length;k++){
+    all.push({l:real[k].l,oldIdx:real[k].i});
+    if(k+1<real.length){
+      const gap=real[k+1].l.cy-real[k].l.cy,n=Math.round(gap/P)-1;
+      if(n>=1&&n<=3&&gap/P>1.6)for(let q=1;q<=n;q++)all.push({l:{cy:real[k].l.cy+gap*q/(n+1),h:P*0.8,its:[],name:"",type:"part",virtual:true,x:0},oldIdx:null});
+    }
+  }
+  lines=all.map(a=>a.l);
+  const pairs=new Map();all.forEach((a,ni)=>{if(a.oldIdx!=null&&pairsIn.has(a.oldIdx))pairs.set(ni,pairsIn.get(a.oldIdx))});
+  // ① 各名前の行のずれ（数字の行との高さの差）を、対応のとれた行から補間する
+  const known=[];pairs.forEach((j,i)=>known.push({y:lines[i].cy,d:nrows[j].cy-lines[i].cy}));
+  known.sort((a,b)=>a.y-b.y);
+  const offAt=y=>{
+    if(!known.length)return 0;
+    let lo=null,hi=null;
+    for(const k of known){if(k.y<=y)lo=k;if(k.y>y&&!hi){hi=k}}
+    if(lo&&hi)return lo.d+(hi.d-lo.d)*(y-lo.y)/(hi.y-lo.y||1);
+    return (lo||hi).d;
+  };
+  // 数字だけの行を、近くにある仮の行に先に結びつける
+  {
+    const un=[...Array(nrows.length).keys()].filter(j=>![...pairs.values()].includes(j));
+    lines.forEach((l,i)=>{
+      if(!l.virtual)return;
+      const exp=l.cy+offAt(l.cy);let bj=null,bd=0.55*P;
+      for(const j of un){if([...pairs.values()].includes(j))continue;const dd=Math.abs(nrows[j].cy-exp);if(dd<bd){bd=dd;bj=j}}
+      if(bj!=null)pairs.set(i,bj);
+    });
+  }  const digits=async(x0,y0,x1,y1)=>{
+    const r=await PPOCR.recognize(src,{x0:Math.max(0,x0),y0:Math.max(0,y0),x1:Math.min(W,x1),y1:Math.min(H,y1)},true);
+    return {raw:r.text,score:r.score,n:nn(r.text)};
+  };
+  // 列の右端は、行の高さで斜めにずれる。見つけた数字から、列ごとに直線を当てはめる
+  const fit={};
+  for(const k of cols.map((c,i)=>colName[i])){
+    const pts=[];
+    for(const r of nrows)for(const c of r.cells){
+      const kk=colName[cols.reduce((b,q,i)=>Math.abs(q.x-c.x1)<Math.abs(cols[b].x-c.x1)?i:b,0)];
+      if(kk===k&&!isQty(c))pts.push([(c.y0+c.y1)/2,c.x1]);
+    }
+    const mx=cols[colName.indexOf(k)].x;
+    if(pts.length>=4){
+      const n=pts.length,my=pts.reduce((s,p)=>s+p[0],0)/n,mxx=pts.reduce((s,p)=>s+p[1],0)/n;
+      let sxy=0,syy=0;for(const p of pts){sxy+=(p[0]-my)*(p[1]-mxx);syy+=(p[0]-my)*(p[0]-my)}
+      const b=syy>0?sxy/syy:0;
+      fit[k]=y=>mxx+Math.max(-0.1,Math.min(0.1,b))*(y-my);
+    }else fit[k]=()=>mx;
+  }
+  const xAt=(cn,y)=>fit[cn]?fit[cn](y):colX(cn);
+  // 切り取り方を変えて読み、同じ答えが2回出たものを採用する（3回続けて空なら、空欄とみなす）
+  const vote=async(cn,yc)=>{
+    const xr=xAt(cn,yc)-0.006*W;
+    const tries=[[0,0.075],[-0.2,0.075],[0.2,0.075],[0,0.055],[0,0.1]];
+    const tally=new Map();let blank=0;
+    for(const [ddy,wd] of tries){
+      const h=P*0.8;
+      const t=await digits(xr-wd*W,yc+ddy*P-h/2,xr,yc+ddy*P+h/2);
+      if(t.n&&/\d/.test(t.raw)&&t.score>=0.6){
+        const k=t.n.v,e=tally.get(k)||{c:0,s:0,raw:t.raw};e.c++;e.s+=t.score;tally.set(k,e);
+        if(e.c>=2&&e.s/e.c>=0.75)return {n:{v:k,raw:t.raw},raw:t.raw,score:e.s/e.c};
+      }else{blank++;if(blank>=3&&tally.size===0)return null}
+    }
+    return null;
+  };
+  // ② すでに見つけた数字を、数字専用で、少し広く読み直す
+  for(const r of nrows){
+    for(const c of r.cells){
+      if(isQty(c))continue;
+      const h=c.y1-c.y0;
+      c.bad=!/^\d{1,3}(,\d{3})*$/.test(c.t);c.sus=c.bad||c.s<0.9; // 怪しい読み（区切りが点・自信が低い）
+      if(/^\d{1,3}(,\d{3})*$/.test(c.t)&&c.s>=0.95)continue; // きれいに読めたものは、そのまま
+      const t=await digits(c.x0-1.3*h,c.y0,c.x1+0.1*h,c.y1);
+      if(t.n&&t.score>=0.8&&t.n.v!==c.n.v){log&&log("読み直し",c.t,"→",t.raw,Math.round(t.score*100));c.n=t.n;c.t=t.raw}
+    }
+    const v={};
+    for(const c of r.cells){
+      const k=colName[cols.reduce((b,q,i)=>Math.abs(q.x-c.x1)<Math.abs(cols[b].x-c.x1)?i:b,0)];
+      if(isQty(c))v.qty=v.qty??c.n.v;else if(k&&!(k in v))v[k]=c.n.v;
+    }
+    r.v=v;
+    r.sus={};r.bad={};
+    for(const c of r.cells){const k=colName[cols.reduce((b,q,i)=>Math.abs(q.x-c.x1)<Math.abs(cols[b].x-c.x1)?i:b,0)];if(!isQty(c)&&k)r.sus[k]=r.sus[k]||c.sus||false;r.bad=r.bad||{};r.bad[k]=r.bad[k]||!!c.bad}
+  }
+  // ③ 見つかっていない欄（部品・技術料・計）を、その高さで数字専用に読む
+  const rows=[];
+  const unpaired=new Set(nrows.map((r,j)=>j));pairs.forEach(j=>unpaired.delete(j));
+  for(let i=0;i<lines.length;i++){
+    const l=lines[i];const j=pairs.get(i);
+    const row={name:l.name,type:l.type,y:l.cy,qty:null,parts:null,labor:null,total:null,virtual:!!l.virtual,found:[]};
+    if(j!=null){const v=nrows[j].v;row.qty=v.qty??null;row.parts=v.parts??null;row.labor=v.labor??null;row.total=v.total??null}
+    row.sus=j!=null?Object.assign({},nrows[j].sus):{};row.bad=j!=null?Object.assign({},nrows[j].bad):{};
+    const d=j!=null?nrows[j].cy-l.cy:offAt(l.cy);
+    if(row.total!=null&&row.parts==null&&row.labor==null)row.type="sum";     // 計の欄だけに数字がある行は小計の行
+    if(l.type!=="head"){
+      const want=row.type==="sum"?(row.total!=null?[]:["total"]):["parts","labor"];
+      for(const cn of want){
+        if(row[cn]!=null)continue;
+        const cx=colX(cn);if(cx==null)continue;
+        const yc=l.cy+d;
+        const t=await vote(cn,yc);
+        if(t){
+          const nb=[pairs.get(i-1),pairs.get(i+1)].filter(x=>x!=null).map(x=>nrows[x].v[cn]);
+          if(t.n.v!==0&&nb.includes(t.n.v))continue;
+          // となりの数字の一部（7,459 の 459 など）なら、はみ出して読んだ疑いがあるので採らない
+          const near=nrows.filter(r=>Math.abs(r.cy-(yc))<1.6*P).map(r=>r.v[cn]).filter(x=>x!=null&&x!==0);
+          if(t.n.v!==0&&near.some(x=>x!==t.n.v&&(String(x).endsWith(String(t.n.v))||String(x).startsWith(String(t.n.v)))))continue;
+          row[cn]=t.n.v;row.found.push(cn);row.sus[cn]=t.score<0.85;row.bad[cn]=!/^\d{1,3}(,\d{3})*$/.test(t.raw);
+          log&&log("拾った",(l.name||"(仮)").slice(0,10),cn,t.raw,Math.round(t.score*100));
+        }
+      }
+    }
+    row.d=d;rows.push(row);
+  }
+  // ④ 名前がない行（仮の行・名前の読めなかった行）：左側を読んで名前にする。何も見つからない仮の行は捨てる
+  const x0=Math.min(...res.ctx.lines.map(l=>l.its[0].x0))-6;
+  const out=[];
+  for(const row of rows){
+    if(row.virtual||!row.name){
+      if(row.parts==null&&row.labor==null&&row.total==null){continue}
+      const h=P*0.95,yc=row.y+(row.d||0)*0; // 名前は左側にあるので、ずれは足さない
+      const t=await PPOCR.recognize(src,{x0:Math.max(0,x0),y0:yc-h/2,x1:qtyLeft+0.02*W,y1:yc+h/2});
+      row.name=t.score>=0.5?t.text:"";
+      log&&log("名前を拾った",row.name,"/",row.parts,row.labor);
+      row.type=(row.parts!=null&&row.labor==null)?"part":"work";
+    }
+    out.push(row);
+  }
+  // ⑤ 数字だけの行（名前の行に対応づかなかったもの）も、名前を読んで加える
+  for(const j of unpaired){
+    const r=nrows[j];if(r.v.parts==null&&r.v.labor==null){if(r.v.total!=null)out.push({name:"（小計）",type:"sum",y:r.cy,qty:null,parts:null,labor:null,total:r.v.total,found:["row"],sus:{},d:0});continue}
+    const d=offAt(r.cy),yc=r.cy-d,h=P*0.95;
+    const t=await PPOCR.recognize(src,{x0:Math.max(0,x0),y0:yc-h/2,x1:qtyLeft+0.02*W,y1:yc+h/2});
+    out.push({name:t.score>=0.5?t.text:"",type:(r.v.parts!=null&&r.v.labor==null)?"part":"work",y:yc,qty:r.v.qty??null,parts:r.v.parts??null,labor:r.v.labor??null,total:r.v.total??null,found:["row"],d});
+    log&&log("数字だけの行",r.v);
+  }
+  out.sort((a,b)=>a.y-b.y);
+  return out;
+}
+/* 検算：小計・合計と足し算が合わない所を、「数字を1つだけ直せば合う」場合に限り直す */
+function variants(v){
+  const d=String(v),out=new Set();
+  for(let p=0;p<=d.length;p++)for(let g=0;g<10;g++){const s=d.slice(0,p)+g+d.slice(p);if(s[0]!=="0")out.add(Number(s))}   // 1桁足す
+  for(let p=0;p<d.length;p++){const s=d.slice(0,p)+d.slice(p+1);if(s&&s[0]!=="0")out.add(Number(s))}                     // 1桁へらす
+  for(let p=0;p<d.length;p++)for(let g=0;g<10;g++){const s=d.slice(0,p)+g+d.slice(p+1);if(s[0]!=="0"||d.length===1)out.add(Number(s))} // 1桁かえる
+  out.delete(v);return [...out];
+}
+function reconcile(rows,log){
+  const body=rows.filter(r=>r.type!=="sum"&&r.type!=="head");
+  const sums=rows.filter(r=>r.type==="sum");
+  const cons=[];
+  const isAll=r=>r.total!=null&&r.parts!=null&&r.labor!=null;
+  const all=rows.find(isAll);
+  let start=0;
+  rows.forEach((r,i)=>{
+    if(r===all||(all&&rows.indexOf(all)<i))return;                        // 全体の合計より後ろは見ない
+    const totalOnly=r.total!=null&&r.parts==null&&r.labor==null&&(r.type==="sum"||r.type==="part"||r.type==="work");
+    if(totalOnly&&(r.type==="sum"||/^(小|（小計）|.{0,2}計)?$/.test(r.name.replace(/[*＊\s]/g,"")))){
+      const cells=[];
+      for(let k=start;k<i;k++){const q=rows[k];if(q.type==="sum"||q.type==="head"||q===r)continue;for(const c of ["parts","labor"])if(q[c]!=null)cells.push({row:q,c,sign:1})}
+      cons.push({kind:"小計",tgt:{row:r,c:"total",sign:-1},cells,sub:true});start=i+1;
+    }
+  });
+  if(all){
+    for(const c of ["parts","labor"]){
+      const cells=[];for(const q of rows)if(q!==all&&q.type!=="sum"&&q.type!=="head"&&q[c]!=null)cells.push({row:q,c,sign:1});
+      cons.push({kind:"合計・"+(c==="parts"?"部品":"技術料"),tgt:{row:all,c,sign:-1},cells});
+    }
+  }
+  cons.sort((a,b)=>(a.sub?1:0)-(b.sub?1:0));   // 列の合計を先に合わせる
+  const fixes=[];
+  const resid=k=>k.cells.reduce((s,x)=>s+x.row[x.c],0)-(k.tgt.row[k.tgt.c]||0);
+  for(let it=0;it<8;it++){
+    let changed=false;
+    for(const k of cons){
+      const R=resid(k);if(R===0)continue;
+      const cand=[];
+      for(const x of k.cells.concat([k.tgt])){
+        const v=x.row[x.c];if(v==null||v===0)continue;
+        const need=-R*x.sign;                       // この数字をどれだけ動かせば合うか
+        for(const w of variants(v))if(w-v===need){
+          const d=String(v),dup=[...d].some((ch,p)=>d.slice(0,p+1)+ch+d.slice(p+1)===String(w));
+          // すでに合っている別の検算を、壊す直し方は選ばない
+          const breaks=cons.some(k2=>k2!==k&&resid(k2)===0&&(k2.tgt.row===x.row&&k2.tgt.c===x.c||k2.cells.some(y=>y.row===x.row&&y.c===x.c)));
+          if(!breaks)cand.push({x,w,dup,sus:!!(x.row.sus&&x.row.sus[x.c]),bad:!!(x.row.bad&&x.row.bad[x.c])});
+        }
+      }
+      let pick=null;
+      if(cand.length===1)pick=cand[0];
+      else{const dp=cand.filter(c=>c.dup);if(dp.length===1)pick=dp[0];}
+      if(!pick&&cand.length>1){const b=cand.filter(c=>c.bad);if(b.length===1)pick=b[0];else if(!b.length){const s=cand.filter(c=>c.sus);if(s.length===1)pick=s[0]}}
+      if(pick){
+        log&&log("検算で直した",k.kind,pick.x.row.name.slice(0,8)+"/"+pick.x.c,pick.x.row[pick.x.c],"→",pick.w);
+        fixes.push({row:pick.x.row,c:pick.x.c,from:pick.x.row[pick.x.c],to:pick.w});
+        pick.x.row[pick.x.c]=pick.w;changed=true;
+      }
+    }
+    if(!changed)break;
+  }
+  // まだ合わない所：その範囲の行に「要確認」の印
+  const bad=[];
+  for(const k of cons){const R=resid(k);if(R!==0){bad.push({kind:k.kind,diff:R});for(const x of k.cells)x.row.warn=true;if(k.kind==="小計")k.tgt.row.warn=true}}
+  return {rows,fixes,bad,ok:cons.length>0&&bad.length===0,checked:cons.length};
+}
+root.reconcile=reconcile;root.refine=refine;
+})(typeof window!=="undefined"?window:module.exports);
+
+function tableLines(rows){
+  const out=[],fmt=n=>Number(n).toLocaleString("en-US");
+  for(const r of rows){
+    const nm=String(r.name||"").replace(/[［］]/g,"").replace(/^[*＊\s]+|[*＊\s]+$/g,"").trim();
+    if(r.total!=null&&r.parts!=null&&r.labor!=null){out.push("*** 整備代金合計 ***  ［合計 部品"+fmt(r.parts)+" 技術料"+fmt(r.labor)+" 計"+fmt(r.total)+"］");continue}
+    if(r.type==="sum"){if(r.total!=null)out.push("*** 小計 ***  ［小計 計"+fmt(r.total)+"］");continue}
+    if(r.parts==null&&r.labor==null)continue;
+    const kv=[];
+    if(r.qty!=null)kv.push("個数"+r.qty);
+    if(r.parts!=null)kv.push("部品"+fmt(r.parts));
+    if(r.labor!=null)kv.push("技術料"+fmt(r.labor));
+    if(r.warn)kv.push("要確認");
+    out.push((nm||"（名前を読み取れませんでした）")+"  ［"+kv.join(" ")+"］");
+  }
+  return out;
+}
+/* TBL-END */
 PPOCR.run=async function(src,onP){
   const boxes=await PPOCR.detect(src,1600);
   const items=[];
@@ -1054,7 +1481,7 @@ PPOCR.run=async function(src,onP){
     if(onP)onP((i+1)/boxes.length);
     if(r.text.trim()&&r.score>=0.45)items.push({...boxes[i],text:r.text,score:r.score});
   }
-  items.sort((a,b)=>(a.y0+a.y1)-(b.y0+b.y1));
+  PPOCR.lastItems=items.map(i=>({x0:i.x0,y0:i.y0,x1:i.x1,y1:i.y1,text:i.text,score:i.score}));PPOCR.lastSize=[src.width,src.height];items.sort((a,b)=>(a.y0+a.y1)-(b.y0+b.y1));
   const lines=[];
   for(const it of items){
     const cy=(it.y0+it.y1)/2,h=it.y1-it.y0;
@@ -1063,12 +1490,25 @@ PPOCR.run=async function(src,onP){
     L.its.push(it);L.cy=(L.cy*(L.its.length-1)+cy)/L.its.length;L.h=Math.max(L.h,h);
   }
   lines.sort((a,b)=>a.cy-b.cy);
-  return lines.map(l=>{
+  const textLines=lines.map(l=>{
     l.its.sort((a,b)=>a.x0-b.x0);
     let s="",px=null;
     for(const it of l.its){if(px!=null){const gap=it.x0-px;s+=gap>l.h*0.6?"   ":" "}s+=it.text;px=it.x1}
-    return s;
-  }).join("\n");
+    return {cy:l.cy,s};
+  });
+  // 表（部品・油脂／技術料／計）があれば、列と行を組み立て直し、足し算で答え合わせする
+  let tb=null;
+  try{
+    const res=tableParse(PPOCR.lastItems.map(i=>({x0:i.x0,y0:i.y0,x1:i.x1,y1:i.y1,t:i.text,s:i.score})),src.width,src.height);
+    if(res.ok){
+      const st=document.getElementById("status");if(st&&!stopFlag)st.textContent="表を整理して、数字を確かめています…";
+      const rows=await refine(res,src,PPOCR);
+      reconcile(rows);
+      tb={rows,top:res.dbg.top};
+    }
+  }catch(e){if(stopFlag)throw e;tb=null}
+  if(tb)return textLines.filter(l=>l.cy<tb.top-2).map(l=>l.s).concat(tableLines(tb.rows)).join("\n");
+  return textLines.map(l=>l.s).join("\n");
 };
 /* 写真の準備：向きを直し、長い辺を2400pxにそろえ、傾きを直す（色はそのまま） */
 function skewAngle(g,W,H){
@@ -1190,7 +1630,7 @@ function normalize(o){
     pri:Math.min(5,Math.max(1,parseInt(o.priority)||3)),lv,cm,
     next:o.next_shaken||"",ask:o.ask||"",reason:o.reason||"",interval:o.interval||"",ivl:o.ivl||"",nt:Array.isArray(o.note)?o.note:[],
     status:ST[o.status]?o.status:"unknown",signs:o.signs||"",risk:o.risk||"",usage:o.usage_note||"",
-    conf:["high","medium","low"].includes(o.confidence)?o.confidence:"medium",memo:"",on:true,open:false};
+    conf:["high","medium","low"].includes(o.confidence)?o.confidence:"medium",memo:"",chk:!!o.warn,on:true,open:false};
 }
 
 /* ---------- 表示 ---------- */
@@ -1228,7 +1668,7 @@ function itemHtml(it){
       <div class="itot">${totTxt(it)}</div>
       <span class="chev">▼</span>
     </div>
-    <div class="sub1"><span class="tag v-${it.lv}">${c.label}</span>${it.skip?`<span class="tag v-ask">見送り中</span>`:risky?`<span class="tag v-must">⚠ 外しています</span>`:""}</div>
+    <div class="sub1"><span class="tag v-${it.lv}">${c.label}</span>${it.chk?`<span class="tag v-ask">金額を要確認</span>`:""}${it.skip?`<span class="tag v-ask">見送り中</span>`:risky?`<span class="tag v-must">⚠ 外しています</span>`:""}</div>
     <div class="more">
         <div class="tags">
       ${it.orig?`<span class="tag orig">独自メニュー</span>`:""}
